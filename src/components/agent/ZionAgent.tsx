@@ -2,9 +2,10 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, X } from "lucide-react";
+import { ArrowUp, MessageCircle, X } from "lucide-react";
 import { AgentMascot } from "./AgentMascot";
 import { useAssessment } from "@/components/assessment/AssessmentProvider";
+import { useCurrency } from "@/components/ui/Currency";
 import type { AgentAction, AgentReply } from "@/lib/agent/types";
 import { PRODUCTS } from "@/lib/quotes";
 import { cn } from "@/lib/utils";
@@ -50,6 +51,7 @@ function currentSection() {
 // The Zion Agent: Zion's sales and customer success agent, in a chat panel.
 export function ZionAgent() {
   const { start, prefillContact, proposal } = useAssessment();
+  const { currency } = useCurrency();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -128,7 +130,7 @@ export function ZionAgent() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           messages: next.map(({ role, content: c }) => ({ role, content: c })),
-          context: { section: currentSection(), product: document.querySelector("#product-stage h3")?.textContent ?? undefined, hasScope: Boolean(proposal) },
+          context: { section: currentSection(), product: document.querySelector("#product-stage h3")?.textContent ?? undefined, hasScope: Boolean(proposal), currency },
         }),
       });
       const data = (await res.json()) as AgentReply & { error?: string };
@@ -156,10 +158,20 @@ export function ZionAgent() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 h-11 pl-4 pr-5 rounded-full bg-sheet ring-1 ring-rule text-[0.88rem] font-medium text-ink shadow-[0_20px_40px_-16px_rgba(0,0,0,0.9)] hover:ring-gold/60 transition-[box-shadow] cursor-pointer print:hidden"
+            aria-label="Ask Zion Agent"
+            className="group fixed bottom-5 right-5 z-50 flex items-center h-12 px-[15px] rounded-full bg-sheet ring-1 ring-rule text-[0.88rem] font-medium text-ink shadow-[0_20px_40px_-16px_rgba(0,0,0,0.9)] hover:ring-gold/60 transition-[box-shadow] cursor-pointer print:hidden"
           >
-            <AgentMascot />
-            Ask Zion Agent
+            {/* Compact so it never covers prices; the label opens on hover or focus, and stays open on wide screens. */}
+            <span className="relative shrink-0">
+              <MessageCircle size={18} aria-hidden />
+              <AgentMascot className="absolute -top-1 -right-1" />
+            </span>
+            <span
+              className="max-w-0 ml-0 opacity-0 overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] duration-300 motion-reduce:transition-none group-hover:max-w-[9rem] group-hover:ml-2.5 group-hover:opacity-100 group-focus-visible:max-w-[9rem] group-focus-visible:ml-2.5 group-focus-visible:opacity-100 min-[1640px]:max-w-[9rem] min-[1640px]:ml-2.5 min-[1640px]:opacity-100"
+              aria-hidden
+            >
+              Ask Zion Agent
+            </span>
           </motion.button>
         )}
       </AnimatePresence>

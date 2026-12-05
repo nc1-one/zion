@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/Button";
 import { sendContactEmail } from "@/app/actions/contact";
 import { useAssessment } from "@/components/assessment/AssessmentProvider";
 import { ORG_TYPES, labelOf } from "@/lib/assessment/questions";
-import { hostOf, money, weeksLabel } from "@/lib/assessment/format";
+import { hostOf, weeksLabel } from "@/lib/assessment/format";
+import { useCurrency } from "@/components/ui/Currency";
 
 const ORG_OPTIONS = [...ORG_TYPES.map((o) => o.label), "Individual project"];
 
@@ -18,6 +19,7 @@ const labelClass = "annot text-graphite";
 
 export function Contact() {
   const { proposal, quote, attachment, setAttachment, contactDraft } = useAssessment();
+  const { currency, convert, format, price } = useCurrency();
   const scope = attachment === "scope" ? proposal : null;
   const attachedQuote = attachment === "quote" ? quote : null;
   const attachedRef = scope?.ref ?? attachedQuote?.ref ?? null;
@@ -71,7 +73,7 @@ export function Contact() {
     setErrorMessage("");
 
     try {
-      const result = await sendContactEmail({ ...formData, proposal: scope, quote: attachedQuote });
+      const result = await sendContactEmail({ ...formData, proposal: scope, quote: attachedQuote, currency });
       if (result.success) {
         setStatus("success");
         setFormData({ fullName: "", email: "", organizationType: ORG_OPTIONS[0], referredBy: "", message: "" });
@@ -175,10 +177,10 @@ export function Contact() {
                       <div className="text-[0.92rem] font-medium text-ink mt-1 truncate">{scope ? scope.projectTitle : attachedQuote!.title}</div>
                       <div className="text-[0.8rem] text-graphite mt-0.5">
                         {scope
-                          ? `${money(scope.totalCost)} · ${weeksLabel(scope.totalWeeks)}`
+                          ? `${price(scope.totalCost)} · ${weeksLabel(scope.totalWeeks)}`
                           : attachedQuote!.kind === "managed-it"
-                            ? `${money(attachedQuote!.monthlyTotal)} / month · ${attachedQuote!.term ?? ""}${attachedQuote!.contractTotal ? ` · ${money(attachedQuote!.contractTotal)} total` : ""}`
-                            : [attachedQuote!.setupTotal ? `${money(attachedQuote!.setupTotal)} setup` : "", attachedQuote!.monthlyTotal ? `${money(attachedQuote!.monthlyTotal)} / month` : ""].filter(Boolean).join(" · ")}
+                            ? `${price(attachedQuote!.monthlyTotal)} / month · ${attachedQuote!.term ?? ""}${attachedQuote!.contractTotal ? ` · ${attachedQuote!.months ? format(convert(attachedQuote!.monthlyTotal) * attachedQuote!.months) : price(attachedQuote!.contractTotal)} total` : ""}`
+                            : [attachedQuote!.setupTotal ? `${price(attachedQuote!.setupTotal)} setup` : "", attachedQuote!.monthlyTotal ? `${price(attachedQuote!.monthlyTotal)} / month` : ""].filter(Boolean).join(" · ")}
                       </div>
                     </div>
                     <button

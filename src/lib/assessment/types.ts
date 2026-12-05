@@ -121,6 +121,7 @@ export const QuoteSchema = z.object({
   monthlyTotal: z.number().nonnegative(),
   weeks: z.number().int().min(1).optional(),
   term: z.string().max(40).optional(),
+  months: z.number().int().min(1).max(60).optional(),
   contractTotal: z.number().nonnegative().optional(),
   region: z.enum(idsOf(WORK_REGIONS)).optional(),
   note: z.string().max(300).optional(),

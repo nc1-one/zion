@@ -26,11 +26,11 @@ export function Offerings() {
           </p>
         </div>
 
-        <div className="mt-14 flex flex-col gap-12">
+        <div className="mt-14 border-b border-rule">
           {SERVICE_GROUPS.map((group) => (
-            <div key={group.id} className="grid grid-cols-1 md:grid-cols-[9rem_minmax(0,1fr)] gap-x-8 gap-y-3">
+            <div key={group.id} className="grid grid-cols-1 md:grid-cols-[9rem_minmax(0,1fr)] gap-x-8 border-t border-ink/25">
               <h3 className="text-[0.82rem] font-medium text-mist pt-5">{group.label}</h3>
-              <ul className="border-t border-rule">
+              <ul>
                 {SERVICES.filter((s) => s.group === group.id).map((svc, i) => {
                   const picked = inScope.has(svc.id);
                   return (
@@ -40,7 +40,7 @@ export function Offerings() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-40px" }}
                       transition={{ duration: 0.45, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                      className="group border-b border-rule"
+                      className="group border-b border-rule last:border-b-0"
                     >
                       <button
                         type="button"

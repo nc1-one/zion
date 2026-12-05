@@ -4,6 +4,8 @@ import { SECTIONS, knowledge } from "@/lib/agent/knowledge";
 import { AgentRequestSchema, type AgentAction, type AgentReply } from "@/lib/agent/types";
 import { ORG_TYPES, WORK_REGIONS, labelOf, type WorkRegionId } from "@/lib/assessment/questions";
 import { money, weeksLabel } from "@/lib/assessment/format";
+import { FALLBACK_RATE, convert, formatIn, priceIn, rateLabel, type CurrencyCode, type FxRate } from "@/lib/currency";
+import { getUsdPhpRate } from "@/lib/fx";
 import { DEV_TEAM, IT_SERVICES, IT_SIZES, IT_TERMS, PRODUCTS, managedItEstimate, productEstimate, type DevTeamId, type ItServiceId, type ItSizeId, type ItTermId } from "@/lib/quotes";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
@@ -21,7 +23,8 @@ How you work
 - Recommend at most two options and say why each fits their situation.
 - When you mention a product, call show_product so its live demo opens on the page.
 - For a custom website, app, or system, offer the assessment (start_assessment). It drafts a roadmap and estimate in three minutes.
-- Before quoting a product or Managed IT price, ask where their team is based, then call the estimate tool with that time zone. Quote only the totals the tool returns (setup, monthly, contract total, timeline). Say prices are estimates a person confirms.
+- Before quoting a product or Managed IT price, ask where their team is based, then call the estimate tool with that time zone. Quote only the totals the tool returns (setup, monthly, contract total, timeline), in the currency the tool returns them. Say prices are estimates a person confirms.
+- Prices are set in US dollars. When the visitor views pesos, the tool returns peso amounts converted at the day's exchange rate, with the dollar price in brackets; say that pesos are converted from dollars if it comes up.
 - When they're ready to talk, or ask for a person, or you can't help, collect their name and email if they offer them, ask who referred them if it comes up naturally, and call open_contact with a short summary of the conversation as the message. The visitor sends it themselves.
 - End most replies with suggest_replies: two or three short things they might say next, in their voice.
 
@@ -110,7 +113,11 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 
 // Runs a tool: estimates come back to the model as totals only; page actions
 // are collected for the browser.
-function runTool(name: string, input: Record<string, unknown>, actions: AgentAction[], suggestions: string[]): string {
+// Prices in the visitor's currency: pesos carry the US dollar price they come from.
+const priceFor = (currency: CurrencyCode, fx: FxRate) => (usd: number) => (currency === "PHP" ? `${priceIn(usd, "PHP", fx)} (${money(usd)})` : money(usd));
+
+function runTool(name: string, input: Record<string, unknown>, actions: AgentAction[], suggestions: string[], currency: CurrencyCode, fx: FxRate): string {
+  const price = priceFor(currency, fx);
   switch (name) {
     case "show_product": {
       const product = PRODUCTS.find((p) => p.id === input.product);
@@ -130,9 +137,10 @@ function runTool(name: string, input: Record<string, unknown>, actions: AgentAct
         size: `${product.tiers.label}: ${tier.label}`,
         modules: e.lines.map((l) => l.label),
         timeZone: labelOf(WORK_REGIONS, region),
-        setupTotal: money(e.setupTotal),
-        monthlyTotal: e.monthlyTotal ? `${money(e.monthlyTotal)} per month` : "none",
+        setupTotal: price(e.setupTotal),
+        monthlyTotal: e.monthlyTotal ? `${price(e.monthlyTotal)} per month` : "none",
         liveIn: weeksLabel(e.weeks),
+        ...(currency === "PHP" ? { exchangeRate: rateLabel(fx) } : {}),
       });
     }
     case "estimate_managed_it": {
@@ -146,8 +154,9 @@ function runTool(name: string, input: Record<string, unknown>, actions: AgentAct
         teamSize: `${e.size.label} people`,
         covers: e.lines.map((l) => l.label),
         timeZone: labelOf(WORK_REGIONS, region),
-        monthlyTotal: `${money(e.monthly)} per month`,
-        contract: `${e.term.label}, ${money(e.contractTotal)} in total`,
+        monthlyTotal: `${price(e.monthly)} per month`,
+        contract: `${e.term.label}, ${currency === "PHP" ? `${formatIn("PHP")(convert(e.monthly, "PHP", fx) * e.term.months)} (${money(e.contractTotal)})` : money(e.contractTotal)} in total`,
+        ...(currency === "PHP" ? { exchangeRate: rateLabel(fx) } : {}),
       });
     }
     case "start_assessment": {
@@ -191,12 +200,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Message missing." }, { status: 400 });
   }
   const { messages, context } = body.data;
+  const currency: CurrencyCode = context?.currency ?? "USD";
   const lastMessage = messages[messages.length - 1].content;
 
   if (!process.env.ANTHROPIC_API_KEY) return Response.json(fallbackReply(lastMessage));
 
   const page = context
-    ? `\n\n<page_context>Visitor is viewing: ${context.section ?? "unknown"}${context.product ? ` (product demo: ${context.product})` : ""}${context.hasScope ? ". They have drafted a scope." : ""}</page_context>`
+    ? `\n\n<page_context>Visitor is viewing: ${context.section ?? "unknown"}${context.product ? ` (product demo: ${context.product})` : ""}${context.hasScope ? ". They have drafted a scope." : ""}. Prices shown in ${currency}.</page_context>`
     : "";
   const history: Anthropic.MessageParam[] = messages.map((m, i) => ({
     role: m.role,
@@ -208,6 +218,7 @@ export async function POST(request: Request) {
   const text: string[] = [];
 
   try {
+    const fx = currency === "PHP" ? await getUsdPhpRate() : FALLBACK_RATE;
     const client = new Anthropic({ timeout: 30_000, maxRetries: 1 });
     for (let turn = 0; turn < 4; turn++) {
       const response = await client.messages.create({
@@ -229,7 +240,7 @@ export async function POST(request: Request) {
         content: calls.map((call) => ({
           type: "tool_result" as const,
           tool_use_id: call.id,
-          content: runTool(call.name, (call.input ?? {}) as Record<string, unknown>, actions, suggestions),
+          content: runTool(call.name, (call.input ?? {}) as Record<string, unknown>, actions, suggestions, currency, fx),
         })),
       });
       // Page actions and suggestions don't need another model turn once there's a reply.

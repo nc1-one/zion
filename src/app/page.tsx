@@ -9,6 +9,11 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/shared/Footer";
 import { ZionAgent } from "@/components/agent/ZionAgent";
+import { CurrencyProvider } from "@/components/ui/Currency";
+import { getUsdPhpRate } from "@/lib/fx";
+
+// Refresh daily so peso prices follow the exchange rate.
+export const revalidate = 86400;
 
 // Structured data so search engines know who Zion is and what it offers.
 const ORGANIZATION = {
@@ -25,22 +30,25 @@ const ORGANIZATION = {
   knowsAbout: ["Custom software", "Church management software", "Managed IT services", "Cybersecurity", "Digital marketing", "UI/UX design"],
 };
 
-export default function Home() {
+export default async function Home() {
+  const rate = await getUsdPhpRate();
   return (
-    <AssessmentProvider>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
-      <Navbar />
-      <main className="min-h-screen">
-        <Assessment />
-        <Value />
-        <Products />
-        <Offerings />
-        <Portfolio />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-      <ZionAgent />
-    </AssessmentProvider>
+    <CurrencyProvider rate={rate}>
+      <AssessmentProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
+        <Navbar />
+        <main className="min-h-screen">
+          <Assessment />
+          <Value />
+          <Products />
+          <Offerings />
+          <Portfolio />
+          <About />
+          <Contact />
+        </main>
+        <Footer />
+        <ZionAgent />
+      </AssessmentProvider>
+    </CurrencyProvider>
   );
 }

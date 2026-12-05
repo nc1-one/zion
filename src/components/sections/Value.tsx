@@ -65,7 +65,7 @@ export function Value() {
             </span>
             <span role="cell" className="block">
               <motion.span
-                className="block h-3 rounded-full bg-raised origin-left"
+                className="block h-3 rounded-full bg-mist/45 origin-left"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: inView ? 1 : 0 }}
                 transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
