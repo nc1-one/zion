@@ -4,10 +4,10 @@ import type { WorkRegionId } from "./questions";
 // work. Server-only: import from API routes and server actions, never from
 // client components. Visitors only ever see totals.
 const RATES: Record<WorkRegionId, number> = {
-  manila: 8,
-  australia: 20,
-  americas: 20,
-  uk: 20,
+  manila: 5,
+  australia: 15,
+  americas: 15,
+  uk: 15,
 };
 
 export const rateFor = (region: WorkRegionId | undefined) => RATES[region ?? "manila"] ?? RATES.manila;

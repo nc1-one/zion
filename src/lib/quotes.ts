@@ -43,12 +43,12 @@ export const PRODUCTS: Product[] = [
     integrations: ["GCash", "Maya", "PayMongo", "Google Workspace", "Mailchimp"],
     platforms: "Web, iOS, Android",
     modules: [
-      { id: "people", label: "People and households", setup: 640, monthly: 0, included: true },
-      { id: "giving", label: "Online giving", setup: 320, monthly: 10 },
-      { id: "events", label: "Events and check-in", setup: 320, monthly: 10 },
-      { id: "volunteers", label: "Volunteer scheduling", setup: 240, monthly: 9 },
-      { id: "app", label: "Member mobile app", setup: 960, monthly: 25 },
-      { id: "migration", label: "Data migration", setup: 130, monthly: 0 },
+      { id: "people", label: "People and households", setup: 400, monthly: 0, included: true },
+      { id: "giving", label: "Online giving", setup: 200, monthly: 10 },
+      { id: "events", label: "Events and check-in", setup: 200, monthly: 10 },
+      { id: "volunteers", label: "Volunteer scheduling", setup: 150, monthly: 9 },
+      { id: "app", label: "Member mobile app", setup: 600, monthly: 25 },
+      { id: "migration", label: "Data migration", setup: 80, monthly: 0 },
     ],
     tiers: {
       label: "Congregation size",
@@ -68,12 +68,12 @@ export const PRODUCTS: Product[] = [
     integrations: ["Church OS", "SMS", "Gmail", "Outlook", "Google Forms"],
     platforms: "Web, iOS, Android",
     modules: [
-      { id: "stages", label: "Pipeline and people", setup: 560, monthly: 0, included: true },
-      { id: "capture", label: "Guest cards and forms", setup: 160, monthly: 5 },
-      { id: "ai", label: "AI suggestions", setup: 480, monthly: 20 },
-      { id: "messages", label: "Automated texts and emails", setup: 320, monthly: 15 },
-      { id: "dashboards", label: "Stage dashboards", setup: 200, monthly: 5 },
-      { id: "sync", label: "Church OS sync", setup: 240, monthly: 0 },
+      { id: "stages", label: "Pipeline and people", setup: 350, monthly: 0, included: true },
+      { id: "capture", label: "Guest cards and forms", setup: 100, monthly: 5 },
+      { id: "ai", label: "AI suggestions", setup: 300, monthly: 20 },
+      { id: "messages", label: "Automated texts and emails", setup: 200, monthly: 15 },
+      { id: "dashboards", label: "Stage dashboards", setup: 125, monthly: 5 },
+      { id: "sync", label: "Church OS sync", setup: 150, monthly: 0 },
     ],
     tiers: {
       label: "Weekly attendance",
@@ -93,12 +93,12 @@ export const PRODUCTS: Product[] = [
     integrations: ["ProPresenter", "PowerPoint", "Keynote", "Google Drive", "YouTube"],
     platforms: "Web",
     modules: [
-      { id: "workspace", label: "Series and outlines", setup: 560, monthly: 0, included: true },
-      { id: "library", label: "Notes library", setup: 240, monthly: 5 },
-      { id: "slides", label: "Slide export", setup: 280, monthly: 5 },
-      { id: "guides", label: "Handouts and guides", setup: 240, monthly: 5 },
-      { id: "ai", label: "AI summaries and questions", setup: 360, monthly: 15 },
-      { id: "archive", label: "Sermon archive", setup: 200, monthly: 5 },
+      { id: "workspace", label: "Series and outlines", setup: 350, monthly: 0, included: true },
+      { id: "library", label: "Notes library", setup: 150, monthly: 5 },
+      { id: "slides", label: "Slide export", setup: 175, monthly: 5 },
+      { id: "guides", label: "Handouts and guides", setup: 150, monthly: 5 },
+      { id: "ai", label: "AI summaries and questions", setup: 225, monthly: 15 },
+      { id: "archive", label: "Sermon archive", setup: 125, monthly: 5 },
     ],
     tiers: {
       label: "Preaching team",
@@ -118,12 +118,12 @@ export const PRODUCTS: Product[] = [
     integrations: ["Church OS", "Viber", "SMS", "Google Calendar"],
     platforms: "Web, iOS, Android",
     modules: [
-      { id: "groups", label: "Groups and members", setup: 480, monthly: 0, included: true },
-      { id: "attendance", label: "Attendance", setup: 160, monthly: 5 },
-      { id: "plans", label: "Reading plans", setup: 240, monthly: 5 },
-      { id: "checkins", label: "Leader check-ins", setup: 200, monthly: 5 },
-      { id: "placement", label: "Group finder", setup: 240, monthly: 9 },
-      { id: "messages", label: "Announcements", setup: 240, monthly: 10 },
+      { id: "groups", label: "Groups and members", setup: 300, monthly: 0, included: true },
+      { id: "attendance", label: "Attendance", setup: 100, monthly: 5 },
+      { id: "plans", label: "Reading plans", setup: 150, monthly: 5 },
+      { id: "checkins", label: "Leader check-ins", setup: 125, monthly: 5 },
+      { id: "placement", label: "Group finder", setup: 150, monthly: 9 },
+      { id: "messages", label: "Announcements", setup: 150, monthly: 10 },
     ],
     tiers: {
       label: "Groups",
@@ -143,12 +143,12 @@ export const PRODUCTS: Product[] = [
     integrations: ["Bank payroll files", "Google Workspace", "Xero", "QuickBooks"],
     platforms: "Web, iOS, Android",
     modules: [
-      { id: "profiles", label: "Staff profiles", setup: 480, monthly: 0, included: true },
-      { id: "payroll", label: "Payroll", setup: 560, monthly: 20 },
-      { id: "leave", label: "Leave and attendance", setup: 320, monthly: 9 },
-      { id: "onboarding", label: "Onboarding", setup: 160, monthly: 5 },
-      { id: "volunteers", label: "Volunteer records", setup: 200, monthly: 5 },
-      { id: "portal", label: "Staff self-service", setup: 400, monthly: 10 },
+      { id: "profiles", label: "Staff profiles", setup: 300, monthly: 0, included: true },
+      { id: "payroll", label: "Payroll", setup: 350, monthly: 20 },
+      { id: "leave", label: "Leave and attendance", setup: 200, monthly: 9 },
+      { id: "onboarding", label: "Onboarding", setup: 100, monthly: 5 },
+      { id: "volunteers", label: "Volunteer records", setup: 125, monthly: 5 },
+      { id: "portal", label: "Staff self-service", setup: 250, monthly: 10 },
     ],
     tiers: {
       label: "Staff",
@@ -168,11 +168,11 @@ export const PRODUCTS: Product[] = [
     integrations: ["HubSpot", "GCash", "PayMongo", "WordPress", "Google Workspace"],
     platforms: "Your HubSpot account",
     modules: [
-      { id: "setup", label: "CRM setup and import", setup: 240, monthly: 0, included: true },
-      { id: "pipelines", label: "Donor pipelines", setup: 160, monthly: 0 },
-      { id: "email", label: "Email and automation", setup: 240, monthly: 0 },
-      { id: "forms", label: "Website forms", setup: 130, monthly: 0 },
-      { id: "reports", label: "Dashboards", setup: 130, monthly: 0 },
+      { id: "setup", label: "CRM setup and import", setup: 150, monthly: 0, included: true },
+      { id: "pipelines", label: "Donor pipelines", setup: 100, monthly: 0 },
+      { id: "email", label: "Email and automation", setup: 150, monthly: 0 },
+      { id: "forms", label: "Website forms", setup: 80, monthly: 0 },
+      { id: "reports", label: "Dashboards", setup: 80, monthly: 0 },
       { id: "admin", label: "Monthly admin and reporting", setup: 0, monthly: 99 },
     ],
     tiers: {
@@ -193,14 +193,14 @@ export const PRODUCTS: Product[] = [
     integrations: ["GCash", "Maya", "PayMongo", "Mailchimp", "Xero", "Google Workspace"],
     platforms: "Web, donor app on iOS and Android",
     modules: [
-      { id: "records", label: "Donor records and gifts", setup: 560, monthly: 0, included: true },
-      { id: "giving", label: "Online giving pages", setup: 320, monthly: 10 },
-      { id: "impact", label: "Programs and impact tracking", setup: 400, monthly: 15 },
-      { id: "reports", label: "Donor impact reports", setup: 320, monthly: 10 },
-      { id: "campaigns", label: "Campaigns and peer-to-peer", setup: 320, monthly: 15 },
-      { id: "grants", label: "Grants pipeline", setup: 240, monthly: 10 },
-      { id: "app", label: "Donor mobile app", setup: 960, monthly: 25 },
-      { id: "migration", label: "Data migration", setup: 160, monthly: 0 },
+      { id: "records", label: "Donor records and gifts", setup: 350, monthly: 0, included: true },
+      { id: "giving", label: "Online giving pages", setup: 200, monthly: 10 },
+      { id: "impact", label: "Programs and impact tracking", setup: 250, monthly: 15 },
+      { id: "reports", label: "Donor impact reports", setup: 200, monthly: 10 },
+      { id: "campaigns", label: "Campaigns and peer-to-peer", setup: 200, monthly: 15 },
+      { id: "grants", label: "Grants pipeline", setup: 150, monthly: 10 },
+      { id: "app", label: "Donor mobile app", setup: 600, monthly: 25 },
+      { id: "migration", label: "Data migration", setup: 100, monthly: 0 },
     ],
     tiers: {
       label: "Donor records",
@@ -220,13 +220,13 @@ export const PRODUCTS: Product[] = [
     integrations: ["Xero", "QuickBooks", "GCash", "Maya", "Barcode scanners"],
     platforms: "Web, Android (warehouse)",
     modules: [
-      { id: "inventory", label: "Inventory", setup: 960, monthly: 0, included: true },
-      { id: "sales", label: "Sales orders", setup: 480, monthly: 15 },
-      { id: "purchasing", label: "Purchasing", setup: 400, monthly: 15 },
-      { id: "invoicing", label: "Invoicing and sync", setup: 480, monthly: 20 },
-      { id: "hr", label: "HR and payroll", setup: 640, monthly: 25 },
-      { id: "reports", label: "Reports", setup: 320, monthly: 10 },
-      { id: "branches", label: "Extra branches", setup: 400, monthly: 30 },
+      { id: "inventory", label: "Inventory", setup: 600, monthly: 0, included: true },
+      { id: "sales", label: "Sales orders", setup: 300, monthly: 15 },
+      { id: "purchasing", label: "Purchasing", setup: 250, monthly: 15 },
+      { id: "invoicing", label: "Invoicing and sync", setup: 300, monthly: 20 },
+      { id: "hr", label: "HR and payroll", setup: 400, monthly: 25 },
+      { id: "reports", label: "Reports", setup: 200, monthly: 10 },
+      { id: "branches", label: "Extra branches", setup: 250, monthly: 30 },
     ],
     tiers: {
       label: "Users",
@@ -245,14 +245,14 @@ export const PRODUCTS: Product[] = [
     integrations: ["GCash", "Maya", "PayMongo", "LBC", "J&T Express", "Grab Express", "Facebook and Instagram"],
     platforms: "Storefront, admin, iOS and Android",
     modules: [
-      { id: "catalog", label: "Storefront and catalog", setup: 720, monthly: 0, included: true },
-      { id: "checkout", label: "Checkout and payments", setup: 320, monthly: 10 },
-      { id: "shipping", label: "Shipping and couriers", setup: 240, monthly: 10 },
-      { id: "discounts", label: "Discounts and promos", setup: 160, monthly: 5 },
-      { id: "customers", label: "Customer accounts", setup: 240, monthly: 10 },
-      { id: "subscriptions", label: "Subscriptions", setup: 320, monthly: 15 },
-      { id: "pos", label: "Pop-up and event POS", setup: 400, monthly: 15 },
-      { id: "app", label: "Shopping app", setup: 960, monthly: 25 },
+      { id: "catalog", label: "Storefront and catalog", setup: 450, monthly: 0, included: true },
+      { id: "checkout", label: "Checkout and payments", setup: 200, monthly: 10 },
+      { id: "shipping", label: "Shipping and couriers", setup: 150, monthly: 10 },
+      { id: "discounts", label: "Discounts and promos", setup: 100, monthly: 5 },
+      { id: "customers", label: "Customer accounts", setup: 150, monthly: 10 },
+      { id: "subscriptions", label: "Subscriptions", setup: 200, monthly: 15 },
+      { id: "pos", label: "Pop-up and event POS", setup: 250, monthly: 15 },
+      { id: "app", label: "Shopping app", setup: 600, monthly: 25 },
     ],
     tiers: {
       label: "Orders a month",
@@ -272,16 +272,16 @@ export const PRODUCTS: Product[] = [
     integrations: ["Facebook", "Instagram", "X", "TikTok", "YouTube", "LinkedIn", "Reddit", "Google reviews", "Slack", "Google Workspace"],
     platforms: "Web, alerts app on iOS and Android, API",
     modules: [
-      { id: "listening", label: "Social and web listening, 24 languages", setup: 960, monthly: 0, included: true },
-      { id: "opinions", label: "Topics, opinions, and emotions", setup: 480, monthly: 15 },
-      { id: "alerts", label: "Crisis alerts and incidents", setup: 320, monthly: 15 },
-      { id: "content", label: "Content analyzer and batch files", setup: 320, monthly: 10 },
-      { id: "websites", label: "Website monitoring", setup: 240, monthly: 10 },
-      { id: "benchmarks", label: "Competitor benchmarks", setup: 320, monthly: 15 },
-      { id: "training", label: "Review queue and custom model", setup: 640, monthly: 25 },
-      { id: "reports", label: "Scheduled reports", setup: 160, monthly: 5 },
-      { id: "api", label: "API and webhooks", setup: 240, monthly: 15 },
-      { id: "app", label: "Alerts mobile app", setup: 960, monthly: 25 },
+      { id: "listening", label: "Social and web listening, 24 languages", setup: 600, monthly: 0, included: true },
+      { id: "opinions", label: "Topics, opinions, and emotions", setup: 300, monthly: 15 },
+      { id: "alerts", label: "Crisis alerts and incidents", setup: 200, monthly: 15 },
+      { id: "content", label: "Content analyzer and batch files", setup: 200, monthly: 10 },
+      { id: "websites", label: "Website monitoring", setup: 150, monthly: 10 },
+      { id: "benchmarks", label: "Competitor benchmarks", setup: 200, monthly: 15 },
+      { id: "training", label: "Review queue and custom model", setup: 400, monthly: 25 },
+      { id: "reports", label: "Scheduled reports", setup: 100, monthly: 5 },
+      { id: "api", label: "API and webhooks", setup: 150, monthly: 15 },
+      { id: "app", label: "Alerts mobile app", setup: 600, monthly: 25 },
     ],
     tiers: {
       label: "Mentions a month",
@@ -296,15 +296,16 @@ export const PRODUCTS: Product[] = [
 ];
 
 // Where the client needs Zion to work. Covering business hours outside Manila
-// costs more; visitors only ever see the resulting totals.
-export const PRICE_REGIONS: { id: WorkRegionId; label: string; factor: number }[] = [
-  { id: "manila", label: "Philippines / Asia", factor: 1 },
-  { id: "australia", label: "Australia / NZ", factor: 2.5 },
-  { id: "americas", label: "Americas", factor: 2.5 },
-  { id: "uk", label: "UK / Europe", factor: 2.5 },
+// costs more; visitors only ever see the resulting totals. `factor` applies to
+// work priced in hours (setup, Managed IT); `subscription` to monthly app fees.
+export const PRICE_REGIONS: { id: WorkRegionId; label: string; factor: number; subscription: number }[] = [
+  { id: "manila", label: "Philippines / Asia", factor: 1, subscription: 1 },
+  { id: "australia", label: "Australia / NZ", factor: 3, subscription: 2.5 },
+  { id: "americas", label: "Americas", factor: 3, subscription: 2.5 },
+  { id: "uk", label: "UK / Europe", factor: 3, subscription: 2.5 },
 ];
 
-const regionOf = (id: WorkRegionId) => PRICE_REGIONS.find((r) => r.id === id) ?? PRICE_REGIONS[0];
+export const regionOf = (id: WorkRegionId) => PRICE_REGIONS.find((r) => r.id === id) ?? PRICE_REGIONS[0];
 
 function makeRef() {
   const bytes = new Uint8Array(3);
@@ -317,8 +318,8 @@ const round = (n: number, step: number) => Math.round(n / step) * step;
 // Pure estimate for live totals; productQuote adds a reference when sent.
 export function productEstimate(product: Product, selected: string[], tierId: string, regionId: WorkRegionId = "manila") {
   const tier = product.tiers.options.find((o) => o.id === tierId) ?? product.tiers.options[0];
-  const { factor } = regionOf(regionId);
-  const monthly = (n: number) => (factor === 1 ? n : round(n * factor, 5));
+  const { factor, subscription } = regionOf(regionId);
+  const monthly = (n: number) => (subscription === 1 ? n : round(n * subscription, 5));
   const lines = product.modules
     .filter((m) => m.included || selected.includes(m.id))
     .map((m) => ({ label: m.label, oneTime: round(m.setup * tier.setupFactor * factor, 10), monthly: monthly(m.monthly) }));
@@ -326,7 +327,7 @@ export function productEstimate(product: Product, selected: string[], tierId: st
   const tierMonthly = monthly(tier.monthly);
   const monthlyTotal = tierMonthly + lines.reduce((sum, l) => sum + l.monthly, 0);
   const baseSetup = product.modules.filter((m) => m.included || selected.includes(m.id)).reduce((sum, m) => sum + m.setup * tier.setupFactor, 0);
-  return { tier, tierMonthly, lines, setupTotal, monthlyTotal, weeks: Math.max(3, Math.ceil(baseSetup / 240) + 1) };
+  return { tier, tierMonthly, lines, setupTotal, monthlyTotal, weeks: Math.max(3, Math.ceil(baseSetup / 150) + 1) };
 }
 
 export function productQuote(product: Product, selected: string[], tierId: string, regionId: WorkRegionId = "manila"): Quote {
@@ -359,22 +360,22 @@ export const IT_SIZES = [
 ] as const;
 
 export const IT_SERVICES = [
-  { id: "helpdesk", label: "Helpdesk for your staff", base: 16, perStaff: 2 },
-  { id: "devices", label: "Devices and accounts", base: 8, perStaff: 1.2 },
-  { id: "workspace", label: "Microsoft 365 or Google Workspace", base: 8, perStaff: 0.4 },
-  { id: "security", label: "Backups and security", base: 16, perStaff: 0.64 },
-  { id: "network", label: "Network and Wi-Fi", base: 16, perStaff: 0.24 },
-  { id: "onsite", label: "On-site visits (Metro Manila)", base: 32, perStaff: 0 },
-  { id: "afterhours", label: "After-hours support", base: 48, perStaff: 0 },
+  { id: "helpdesk", label: "Helpdesk for your staff", base: 10, perStaff: 1.25 },
+  { id: "devices", label: "Devices and accounts", base: 5, perStaff: 0.75 },
+  { id: "workspace", label: "Microsoft 365 or Google Workspace", base: 5, perStaff: 0.25 },
+  { id: "security", label: "Backups and security", base: 10, perStaff: 0.4 },
+  { id: "network", label: "Network and Wi-Fi", base: 10, perStaff: 0.15 },
+  { id: "onsite", label: "On-site visits (Metro Manila)", base: 20, perStaff: 0 },
+  { id: "afterhours", label: "After-hours support", base: 30, perStaff: 0 },
 ] as const;
 
 // Developers on call, for websites, apps, and integrations as needed.
 export const DEV_TEAM = [
   { id: "none", label: "No developers", detail: "", monthly: 0 },
-  { id: "oncall", label: "On call", detail: "Small fixes and changes", monthly: 80 },
-  { id: "part", label: "Part-time developer", detail: "Half-time, shared", monthly: 640 },
-  { id: "dedicated", label: "Dedicated developer", detail: "Full time, your priorities", monthly: 1280 },
-  { id: "team", label: "Dev team", detail: "Two developers and a lead", monthly: 3200 },
+  { id: "oncall", label: "On call", detail: "Small fixes and changes", monthly: 50 },
+  { id: "part", label: "Part-time developer", detail: "Half-time, shared", monthly: 400 },
+  { id: "dedicated", label: "Dedicated developer", detail: "Full time, your priorities", monthly: 800 },
+  { id: "team", label: "Dev team", detail: "Two developers and a lead", monthly: 2000 },
 ] as const;
 
 // Longer commitments cost less per month.
@@ -396,7 +397,7 @@ export function managedItEstimate(sizeId: ItSizeId, services: ItServiceId[], dev
   const dev = DEV_TEAM.find((d) => d.id === devId)!;
   const list = [
     ...IT_SERVICES.filter((sv) => services.includes(sv.id)).map((sv) => ({ label: sv.label, monthly: sv.base + sv.perStaff * size.staff })),
-    ...(services.length ? [{ label: "Monthly report and planning call", monthly: 8 }] : []),
+    ...(services.length ? [{ label: "Monthly report and planning call", monthly: 5 }] : []),
     ...(dev.monthly ? [{ label: `${dev.label} (${dev.detail.toLowerCase()})`, monthly: dev.monthly }] : []),
   ];
   const lines = list.map((l) => ({ label: l.label, oneTime: 0, monthly: round(l.monthly * factor * (1 - term.discount), factor === 1 ? 1 : 5) }));
