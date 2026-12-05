@@ -6,6 +6,8 @@ import { formatDate, money, weeksLabel } from "@/lib/assessment/format";
 import { rateFor } from "@/lib/assessment/pricing";
 import { WORK_REGIONS, labelOf, type WorkRegionId } from "@/lib/assessment/questions";
 import { serviceTitle } from "@/lib/assessment/services";
+import { CURRENCIES, convert, formatIn, priceIn, rateLabel, type FxRate } from "@/lib/currency";
+import { getUsdPhpRate } from "@/lib/fx";
 
 // Validation schema for the contact form
 const contactSchema = z.object({
@@ -16,6 +18,8 @@ const contactSchema = z.object({
   message: z.string().trim().min(10, "Message must be at least 10 characters").max(4000),
   proposal: ProposalSchema.nullish(),
   quote: QuoteSchema.nullish(),
+  // The currency the visitor viewed prices in. Prices themselves stay in USD.
+  currency: z.enum(CURRENCIES).optional(),
 });
 
 export type ContactInput = z.input<typeof contactSchema>;
@@ -34,7 +38,16 @@ const effortAt = (region: WorkRegionId | undefined) => (usd: number) => `≈${Ma
 const regionLine = (region: WorkRegionId | undefined) =>
   `<p style="color: #56616D; font-size: 13px;"><strong>Internal:</strong> ${escapeHtml(labelOf(WORK_REGIONS, region ?? "manila"))} · $${rateFor(region)}/h</p>`;
 
-function proposalHtml(p: Proposal): string {
+// When the visitor viewed prices in pesos: what they saw, converted from USD.
+const pesoLine = (fx: FxRate | null, items: [string, string | null][]) =>
+  fx
+    ? `<p style="color: #56616D; font-size: 13px;"><strong>Visitor viewed pesos</strong> (${escapeHtml(rateLabel(fx))}): ${items
+        .filter((item): item is [string, string] => Boolean(item[1]))
+        .map(([label, value]) => `${label} ${value}`)
+        .join(" · ")}</p>`
+    : "";
+
+function proposalHtml(p: Proposal, fx: FxRate | null): string {
   const effort = effortAt(p.answers.region);
   const phases = p.phases
     .map(
@@ -65,6 +78,7 @@ function proposalHtml(p: Proposal): string {
     <p style="line-height: 1.6;">${escapeHtml(p.summary)}</p>
     <p><strong>Estimated investment:</strong> ${money(p.totalCost)} <span style="color: #999;">(${effort(p.totalCost)} internal)</span> &nbsp;·&nbsp; <strong>Timeline:</strong> ${weeksLabel(p.totalWeeks)}</p>
     ${regionLine(p.answers.region)}
+    ${pesoLine(fx, [["Total", fx ? priceIn(p.totalCost, "PHP", fx) : null]])}
     ${p.siteFindings.length ? `<p><strong>Site survey</strong></p><ul>${p.siteFindings.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul>` : ""}
     <table style="width: 100%; border-collapse: collapse; font-size: 14px;">${phases}</table>
     ${p.assumptions.length ? `<p><strong>Assumptions</strong></p><ul>${p.assumptions.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul>` : ""}
@@ -72,7 +86,7 @@ function proposalHtml(p: Proposal): string {
     ${p.answers.goal ? `<p><strong>Their goal, in their words:</strong> ${escapeHtml(p.answers.goal)}</p>` : ""}`;
 }
 
-function quoteHtml(q: Quote): string {
+function quoteHtml(q: Quote, fx: FxRate | null): string {
   const effort = effortAt(q.region);
   const price = (l: { oneTime: number; monthly: number }) =>
     [l.oneTime ? `${money(l.oneTime)} setup (${effort(l.oneTime)})` : "", l.monthly ? `${money(l.monthly)}/mo (${effort(l.monthly)})` : ""].filter(Boolean).join(" · ");
@@ -86,6 +100,11 @@ function quoteHtml(q: Quote): string {
       ${q.weeks ? ` &nbsp;·&nbsp; live in about ${weeksLabel(q.weeks)}` : ""}
     </p>
     ${regionLine(q.region)}
+    ${pesoLine(fx, [
+      ["Setup", fx && q.setupTotal ? priceIn(q.setupTotal, "PHP", fx) : null],
+      ["Monthly", fx && q.monthlyTotal ? priceIn(q.monthlyTotal, "PHP", fx) : null],
+      ["Contract", fx && q.months ? formatIn("PHP")(convert(q.monthlyTotal, "PHP", fx) * q.months) : null],
+    ])}
     ${q.term ? `<p><strong>Contract:</strong> ${escapeHtml(q.term)}${q.contractTotal ? ` · ${money(q.contractTotal)} total` : ""}</p>` : ""}
     <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
       ${q.lines
@@ -106,7 +125,8 @@ export async function sendContactEmail(data: ContactInput) {
     return { success: false, error: errorMessage };
   }
 
-  const { fullName, email, organizationType, referredBy, message, proposal, quote } = validated.data;
+  const { fullName, email, organizationType, referredBy, message, proposal, quote, currency } = validated.data;
+  const fx = currency === "PHP" && (proposal || quote) ? await getUsdPhpRate() : null;
 
   // ---- Environment -------------------------------------------------------
   const BREVO_API_KEY = process.env.BREVO_API_KEY;
@@ -159,8 +179,8 @@ export async function sendContactEmail(data: ContactInput) {
             <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;" />
             <p><strong>Message:</strong></p>
             <p style="white-space: pre-wrap; line-height: 1.6; color: #333;">${escapeHtml(message)}</p>
-            ${proposal ? proposalHtml(proposal) : ""}
-            ${quote ? quoteHtml(quote) : ""}
+            ${proposal ? proposalHtml(proposal, fx) : ""}
+            ${quote ? quoteHtml(quote, fx) : ""}
             <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;" />
             <p style="font-size: 12px; color: #999;">Sent from the Zion Build website contact form.</p>
           </div>

@@ -417,6 +417,7 @@ export function managedItQuote(sizeId: ItSizeId, services: ItServiceId[], devId:
     setupTotal: 0,
     monthlyTotal: monthly,
     term: term.label,
+    months: term.months,
     contractTotal,
     region: regionId,
     note: "A Zion team member confirms what's covered before the plan starts.",

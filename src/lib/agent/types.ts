@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CURRENCIES } from "@/lib/currency";
 
 // What the Zion Agent can do on the page besides talking.
 export type AgentAction =
@@ -24,6 +25,7 @@ export const AgentRequestSchema = z.object({
       section: z.string().max(40).optional(),
       product: z.string().max(40).optional(),
       hasScope: z.boolean().optional(),
+      currency: z.enum(CURRENCIES).optional(),
     })
     .optional(),
 });

@@ -15,7 +15,8 @@ import {
   labelOf,
 } from "@/lib/assessment/questions";
 import { surveyNotes } from "@/lib/assessment/survey";
-import { formatDate, hostOf, money, weeksLabel } from "@/lib/assessment/format";
+import { formatDate, hostOf, weeksLabel } from "@/lib/assessment/format";
+import { useCurrency } from "@/components/ui/Currency";
 import { PHASES } from "@/lib/assessment/types";
 import { serviceTitle } from "@/lib/assessment/services";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ import { brandStyle } from "@/lib/brand";
 // visitor answers, then becomes the agent's finished proposal.
 export function ScopeSheet() {
   const { stage, website, scan, scanStatus, answers, proposal } = useAssessment();
+  const { currency, convert, format, price } = useCurrency();
   const host = hostOf(scan?.finalUrl ?? website);
   const done = stage === "done" && proposal;
   // Before anything is answered, show a finished example so visitors see what they'll get.
@@ -213,7 +215,7 @@ export function ScopeSheet() {
         <div className="col-span-2 sm:col-span-1 px-5 sm:px-6 py-3.5 border-t sm:border-t-0 sm:border-l border-rule bg-gold-wash/60">
           <div className="annot text-gold-deep">Estimated investment</div>
           <div className={cn("font-display text-[1.9rem] leading-none font-semibold mt-1", done || sample ? "text-ink" : "text-mist")}>
-            {done ? <CountUp value={proposal.totalCost} format={money} /> : sample ? money(SAMPLE_SCOPE.totalCost) : "$ —"}
+            {done ? <CountUp key={currency} value={convert(proposal.totalCost)} format={format} /> : sample ? price(SAMPLE_SCOPE.totalCost) : currency === "PHP" ? "₱ —" : "$ —"}
           </div>
         </div>
       </footer>

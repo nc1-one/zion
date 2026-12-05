@@ -11,8 +11,9 @@ import { findText, hitTarget, sleep, waitFor } from "@/components/products/tour-
 import { BRANDS } from "@/components/products/brands";
 import { Button } from "@/components/ui/Button";
 import { RegionSelect, useRegion } from "@/components/ui/RegionSelect";
+import { CurrencySelect, RateNote, useCurrency } from "@/components/ui/Currency";
 import { CountUp, RevealHeading } from "@/components/ui/motion";
-import { money, weeksLabel } from "@/lib/assessment/format";
+import { weeksLabel } from "@/lib/assessment/format";
 import { EVERY_PLAN, PRODUCTS, PRODUCT_GROUPS, productEstimate, productQuote, type Product } from "@/lib/quotes";
 import { cn } from "@/lib/utils";
 
@@ -88,6 +89,7 @@ export function Products() {
   const tierId = tiers[product.id] ?? product.tiers.options[0].id;
   const [region] = useRegion();
   const estimate = productEstimate(product, selected, tierId, region);
+  const { currency, convert, format } = useCurrency();
   const Prototype = PROTOTYPES[product.id];
 
   const onPath = useCallback((p: string) => {
@@ -272,11 +274,11 @@ export function Products() {
         </div>
 
         {/* Suite switcher */}
-        <div role="tablist" aria-label="Products" className="mt-12 flex gap-12 overflow-x-auto -mx-5 px-5 scroll-px-5 md:mx-0 md:px-0 md:scroll-px-0 border-b border-rule snap-x">
+        <div role="tablist" aria-label="Products" className="mt-12 border-y border-rule divide-y divide-rule">
           {PRODUCT_GROUPS.map((group) => (
-            <div key={group.id} className="shrink-0">
-              <div className="annot text-mist mb-3">{group.label}</div>
-              <div className="flex gap-6">
+            <div key={group.id} role="presentation" className="grid grid-cols-1 md:grid-cols-[11rem_minmax(0,1fr)] gap-x-6 gap-y-1 pt-4 md:pt-3">
+              <div className="annot text-mist md:pt-2.5">{group.label}</div>
+              <div role="presentation" className="flex flex-wrap gap-x-6 gap-y-0">
                 {PRODUCTS.filter((p) => p.group === group.id).map((p) => {
                   const on = p.id === productId;
                   return (
@@ -288,7 +290,7 @@ export function Products() {
                       aria-controls="product-stage"
                       onClick={() => pickProduct(p.id)}
                       className={cn(
-                        "relative snap-start pb-3 text-[0.95rem] whitespace-nowrap transition-colors cursor-pointer",
+                        "relative py-2.5 text-[0.95rem] whitespace-nowrap transition-colors cursor-pointer",
                         on ? "font-semibold text-ink" : "font-medium text-graphite hover:text-ink",
                       )}
                     >
@@ -568,7 +570,7 @@ export function Products() {
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h4 className="heading-card text-ink">Build your plan</h4>
-                  <div className="flex flex-wrap gap-1 p-1 rounded-xl bg-sheet ring-1 ring-rule" role="group" aria-label={product.tiers.label}>
+                  <div className="w-full sm:w-auto grid grid-cols-2 sm:flex gap-1 p-1 rounded-xl bg-sheet ring-1 ring-rule" role="group" aria-label={product.tiers.label}>
                     {product.tiers.options.map((o) => (
                       <button
                         key={o.id}
@@ -632,14 +634,15 @@ export function Products() {
 
               <aside className="lg:sticky lg:top-[calc(var(--nav-height)+1.5rem)] rounded-[18px] bg-sheet ring-1 ring-rule p-6" aria-live="polite">
                 <div className="text-[0.95rem] font-semibold text-ink">{product.name}</div>
-                <div className="mt-4">
+                <div className="mt-4 flex flex-col gap-2.5">
                   <RegionSelect id="product-region" />
+                  <CurrencySelect />
                 </div>
                 <dl className="mt-6 flex flex-col gap-5">
                   <div>
                     <dt className="text-[0.78rem] text-mist">Setup, one-time</dt>
                     <dd className="mt-1 font-display text-[2.4rem] leading-none font-semibold tracking-[-0.04em] text-ink">
-                      <CountUp value={estimate.setupTotal} format={money} />
+                      <CountUp key={currency} value={convert(estimate.setupTotal)} format={format} />
                     </dd>
                   </div>
                   <div>
@@ -647,7 +650,7 @@ export function Products() {
                     <dd className="mt-1 font-display text-[2.4rem] leading-none font-semibold tracking-[-0.04em] text-ink">
                       {estimate.monthlyTotal ? (
                         <>
-                          <CountUp value={estimate.monthlyTotal} format={money} />
+                          <CountUp key={currency} value={convert(estimate.monthlyTotal)} format={format} />
                           <span className="text-[0.95rem] font-body font-normal tracking-normal text-graphite"> / month</span>
                         </>
                       ) : (
@@ -657,6 +660,7 @@ export function Products() {
                   </div>
                 </dl>
                 <p className="mt-4 text-[0.82rem] text-graphite">Live in about {weeksLabel(estimate.weeks)}</p>
+                <RateNote className="mt-2" />
                 <Button className="mt-6 w-full justify-center" onClick={() => sendQuote(productQuote(product, selected, tierId, region))}>
                   Request a quote <ArrowRight size={16} />
                 </Button>

@@ -18,7 +18,8 @@ import {
   WORK_REGIONS,
 } from "@/lib/assessment/questions";
 import type { Answers } from "@/lib/assessment/types";
-import { money, weeksLabel } from "@/lib/assessment/format";
+import { weeksLabel } from "@/lib/assessment/format";
+import { CurrencySelect, RateNote, useCurrency } from "@/components/ui/Currency";
 import { serviceTitle } from "@/lib/assessment/services";
 import { cn } from "@/lib/utils";
 
@@ -123,6 +124,9 @@ function IntroPanel() {
       <AgentHeader>Free scoping assessment</AgentHeader>
       <h1 className="heading-hero text-ink">Know what to build before you build it.</h1>
       <p className="mt-7 text-[1.15rem] leading-[1.6] text-ink-soft max-w-[32rem]">
+        Software, IT, and marketing for churches, ministries, and nonprofits.
+      </p>
+      <p className="mt-2 text-[1.02rem] leading-[1.6] text-graphite max-w-[32rem]">
         Paste your website. Answer eight questions. Get a roadmap, timeline, and cost.
       </p>
 
@@ -422,6 +426,7 @@ function DraftingPanel() {
 
 function DonePanel() {
   const { proposal, editAnswers, reset, setAttachment } = useAssessment();
+  const { currency, convert, format } = useCurrency();
   if (!proposal) return null;
 
   const send = () => {
@@ -445,7 +450,7 @@ function DonePanel() {
         <div className="px-4 py-3 bg-gold-wash">
           <dt className="annot text-gold-deep">Estimated investment</dt>
           <dd className="font-display text-[1.8rem] font-semibold text-ink leading-tight mt-0.5">
-            <CountUp value={proposal.totalCost} format={money} />
+            <CountUp key={currency} value={convert(proposal.totalCost)} format={format} />
           </dd>
         </div>
         <div className="px-4 py-3 border-l border-rule">
@@ -453,6 +458,10 @@ function DonePanel() {
           <dd className="font-display text-[1.8rem] font-semibold text-ink leading-tight mt-0.5">{weeksLabel(proposal.totalWeeks)}</dd>
         </div>
       </dl>
+      <div className="mt-3 max-w-[32rem]">
+        <CurrencySelect />
+        <RateNote className="mt-1.5" />
+      </div>
 
       <div className="mt-7 flex flex-wrap gap-2.5">
         <Button onClick={send}>
