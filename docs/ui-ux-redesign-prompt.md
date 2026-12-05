@@ -100,7 +100,7 @@ The owner has asked for seven redesigns and is still not satisfied, so another r
    - Everything can be reached by keyboard, with visible focus and a logical tab order. Colour contrast meets WCAG AA. The site respects reduced-motion settings.
    - Lighthouse scores 90 or more for performance and accessibility on mobile, and fonts and images cause no layout shift.
    - Run every step of every product tour (60 steps across 10 products) and confirm each one finds its target.
-   - Scan the page text for rate leaks: "hourly", "per hour", "/hr", "$8", "$9".
+   - Scan the page text for rate leaks: "hourly", "per hour", "/hr", "/h", "$5/h", "$15/h".
 6. **Report:**
    - before and after screenshots
    - what changed and why

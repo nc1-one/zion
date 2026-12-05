@@ -3,6 +3,7 @@ import type { PhasePlan } from "./types";
 // The scope the hero shows before a visitor starts: a real estimator run for a
 // mid-sized church (redesign with giving, events, and editable sermons), so
 // its timeline and total match what the assessment gives for those answers.
+// The total is for Philippines / Asia hours; the sheet scales it by time zone.
 export const SAMPLE_SCOPE = {
   title: "Church website with giving and events",
   summary: "A redesign for a mid-sized church. Members give and register online, and first-time guests find a service time fast.",
@@ -16,5 +17,5 @@ export const SAMPLE_SCOPE = {
   ].map((p) => ({ ...p, objective: "", cost: 0, deliverables: [] })) as PhasePlan[],
   deliverables: ["Online giving", "Event registration", "Sermon and news pages", "Accessibility and speed testing", "Team training"],
   totalWeeks: 9,
-  totalCost: 1700,
+  totalCost: 1050,
 };

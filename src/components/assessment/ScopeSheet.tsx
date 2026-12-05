@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { CountUp } from "@/components/ui/motion";
 import { Check } from "lucide-react";
 import { SAMPLE_SCOPE } from "@/lib/assessment/sample";
+import { regionOf } from "@/lib/quotes";
 import { brandStyle } from "@/lib/brand";
 
 // The scope of work, drawn as a drafting sheet. It fills in live while the
@@ -33,7 +34,8 @@ export function ScopeSheet() {
   const host = hostOf(scan?.finalUrl ?? website);
   const done = stage === "done" && proposal;
   // Before anything is answered, show a finished example so visitors see what they'll get.
-  const sample = stage === "intro" && !Object.values(answers).some((v) => (Array.isArray(v) ? v.length : Boolean(v)));
+  // The time zone is also set from the price panels, so it alone doesn't replace the example.
+  const sample = stage === "intro" && !Object.entries(answers).some(([key, v]) => key !== "region" && (Array.isArray(v) ? v.length : Boolean(v)));
 
   const brief: [string, string | null][] = [
     ["For", host ?? (stage === "intro" ? null : "No website yet")],
@@ -215,7 +217,7 @@ export function ScopeSheet() {
         <div className="col-span-2 sm:col-span-1 px-5 sm:px-6 py-3.5 border-t sm:border-t-0 sm:border-l border-rule bg-gold-wash/60">
           <div className="annot text-gold-deep">Estimated investment</div>
           <div className={cn("font-display text-[1.9rem] leading-none font-semibold mt-1", done || sample ? "text-ink" : "text-mist")}>
-            {done ? <CountUp key={currency} value={convert(proposal.totalCost)} format={format} /> : sample ? price(SAMPLE_SCOPE.totalCost) : currency === "PHP" ? "₱ —" : "$ —"}
+            {done ? <CountUp key={currency} value={convert(proposal.totalCost)} format={format} /> : sample ? price(SAMPLE_SCOPE.totalCost * regionOf(answers.region ?? "manila").factor) : currency === "PHP" ? "₱ —" : "$ —"}
           </div>
         </div>
       </footer>
