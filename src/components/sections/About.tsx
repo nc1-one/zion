@@ -6,7 +6,7 @@ import { RevealHeading } from "@/components/ui/motion";
 
 const FACTS = [
   { label: "Based in", value: "Manila, Philippines" },
-  { label: "One team", value: "Software, IT, and marketing" },
+  { label: "One team", value: "Software, AI, IT, and marketing" },
   { label: "After launch", value: "We stay and support it" },
   { label: "We serve", value: "Churches, ministries, nonprofits, schools, faith-driven businesses" },
 ];

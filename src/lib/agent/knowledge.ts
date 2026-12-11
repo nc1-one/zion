@@ -5,7 +5,7 @@ import { SERVICES } from "@/lib/assessment/services";
 import { WORK_REGIONS } from "@/lib/assessment/questions";
 import { DEV_TEAM, EVERY_PLAN, IT_SERVICES, IT_SIZES, IT_TERMS, PRODUCTS } from "@/lib/quotes";
 
-export const SECTIONS = ["assessment", "why", "products", "offerings", "work", "about", "contact"] as const;
+export const SECTIONS = ["assessment", "why", "products", "ai", "offerings", "work", "about", "contact"] as const;
 
 function productsText() {
   return PRODUCTS.map((p) =>
@@ -23,7 +23,7 @@ function productsText() {
 export function knowledge() {
   return `About Zion
 - Zion Systems & Build is a software studio in Manila, Philippines. Tagline: "Software built with excellence, priced for the mission."
-- It builds software, runs IT, and does marketing for churches, ministries, nonprofits, schools, and faith-driven businesses. One team builds it and supports it after launch.
+- It builds software and AI tools, runs IT, and does marketing for churches, ministries, nonprofits, schools, and faith-driven businesses. One team builds it and supports it after launch.
 - Zion serves clients worldwide: it works Manila hours and also covers Australian, American, and UK/European business hours.
 - The value: better software for less. Zion costs about 45% less than a typical agency or commercial product, and every release is tested, accessible, and fast before launch. One clear total instead of hourly rates and add-ons; after launch, support comes from the team that built it.
 - Trusted by Jesus.Net Philippines, Turn Vertical, HopeBegins, eSTAR Foundation, and Glassbox PH.
@@ -38,7 +38,11 @@ How projects run
 Services
 ${SERVICES.map((s) => `- ${s.title}: ${s.desc} Includes ${s.includes.join(", ")}.`).join("\n")}
 
-Ready-made products (each has a live demo on the page; every plan includes ${EVERY_PLAN.join(", ").toLowerCase()})
+AI Development (section "ai")
+- Zion helps teams use AI through its AI development pipeline, built on Claude by Anthropic: find the repeat work, set guardrails on what the AI sees and what a person approves, build on Claude, test on real work, then train the team and support it.
+- To price an AI project, start the assessment and choose "AI assistants and automation".
+
+The Zion Suite: ten ready-made apps in two suites, church and NGO/business (each has a live demo on the page; every plan includes ${EVERY_PLAN.join(", ").toLowerCase()})
 ${productsText()}
 
 Managed IT (a monthly plan; Zion becomes their IT team, and their dev team when needed)

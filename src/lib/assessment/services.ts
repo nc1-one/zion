@@ -25,6 +25,16 @@ export interface Service {
 // agent when it recommends which teams a scope needs.
 export const SERVICES: Service[] = [
   {
+    id: "ai",
+    group: "build",
+    title: "AI Development",
+    tagline: "AI is here. Use it for the Kingdom.",
+    desc: "AI assistants and automation for your team, built on Claude.",
+    includes: ["Assistants that answer from your content", "First drafts and summaries", "Inbox and form sorting", "Staff training"],
+    bestFor: "Teams losing hours to repeat work: follow-ups, reports, first drafts.",
+    buildType: "ai",
+  },
+  {
     id: "software",
     group: "build",
     title: "Custom Software",

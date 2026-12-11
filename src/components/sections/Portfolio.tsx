@@ -31,7 +31,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <span className={cn("relative block overflow-hidden rounded-[14px] bg-sheet ring-1 ring-rule", project.featured ? "aspect-[16/10]" : "aspect-[4/3]")}>
         <Image
           src={project.image}
-          alt=""
+          alt={`Screenshot of ${project.title}`}
           fill
           sizes={project.featured ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"

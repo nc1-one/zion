@@ -35,12 +35,20 @@ export function fallbackReply(message: string): AgentReply {
       { type: "show_section", section: "offerings" },
     ]);
   }
+  const asksAboutAI = /\b(ai|artificial intelligence|chatgpt|claude|llm|chatbot|automat\w*)\b/.test(text);
   for (const [pattern, id, name] of PRODUCT_WORDS) {
+    // "church" or "members" alone is too general to outrank a question about AI.
+    if (asksAboutAI && id === "church-os") continue;
     if (pattern.test(message)) {
       return reply(`${name} sounds like a fit. I've opened its live demo. Press play for a guided tour, then build a plan below it to see the total.`, [
         { type: "show_product", product: id },
       ], ["How much would it cost?", "Talk to a person"]);
     }
+  }
+  if (asksAboutAI) {
+    return reply("We help teams put AI to work through our AI development pipeline, built on Claude. I've opened the AI section. To price a project, start the assessment and choose \"AI assistants and automation\".", [
+      { type: "show_section", section: "ai" },
+    ], ["Start the assessment", "Talk to a person"]);
   }
   if (/\b(assessment|scope)\b/.test(text)) {
     return reply("Here's the assessment. Paste your website (or choose that you don't have one) and answer eight questions; you'll get a roadmap, timeline, and estimate.", [{ type: "start_assessment" }], ["Which product fits us?", "Talk to a person"]);
