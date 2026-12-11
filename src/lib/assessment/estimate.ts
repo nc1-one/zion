@@ -16,6 +16,7 @@ export const BUILD_HOURS: Record<BuildTypeId, number> = {
   webapp: 140,
   mobile: 170,
   integration: 90,
+  ai: 80,
   itsupport: 35,
   marketing: 50,
 };
@@ -43,6 +44,7 @@ const BUILD_SERVICES: Record<BuildTypeId, ServiceId[]> = {
   webapp: ["software", "design", "infrastructure"],
   mobile: ["software", "design"],
   integration: ["software", "consulting", "infrastructure"],
+  ai: ["ai", "software", "consulting"],
   itsupport: ["managed", "security", "infrastructure"],
   marketing: ["marketing", "design"],
 };
@@ -351,6 +353,7 @@ const SHORT_BUILD_NAMES: Record<BuildTypeId, string> = {
   webapp: "Web portal",
   mobile: "Mobile app",
   integration: "Systems integration",
+  ai: "AI tools",
   itsupport: "IT support",
   marketing: "Marketing launch",
 };
@@ -361,6 +364,7 @@ const BUILD_DESCRIPTIONS: Record<BuildTypeId, string> = {
   webapp: "Secure web portal with role-based access and an admin area for your team.",
   mobile: "iOS and Android app from a shared codebase, including app store submission.",
   integration: "Connections between your existing systems so data flows without re-typing.",
+  ai: "AI assistants and automation built on Claude, with guardrails on what they see and a person approving what they send.",
   itsupport: "Infrastructure review, hardening, and an ongoing support setup for your team.",
   marketing: "Search and social setup, an email newsletter, and a first campaign with tracking in place.",
 };

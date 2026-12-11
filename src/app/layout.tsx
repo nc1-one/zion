@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk, JetBrains_Mono, Cormorant_Garamond, Inter } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 // Marketing type: one grotesk for headings and text.
@@ -31,21 +32,22 @@ const cormorant = Cormorant_Garamond({
   preload: false,
 });
 
-const description = "Software, IT, and marketing for churches, ministries, nonprofits, and faith-driven businesses. Scope your project in three minutes with the Zion Agent.";
-
+// The canonical URL is set per page: one set here would point every page at the home page.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zionsystems.dev"),
-  title: "Zion Systems & Build: software built with excellence, priced for the mission",
-  description,
-  alternates: { canonical: "/" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: `Church software, IT and marketing · ${SITE_NAME}`, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Zion Systems & Build",
+    siteName: SITE_NAME,
+    locale: "en_US",
     title: "Know what to build before you build it.",
-    description,
+    description: SITE_DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "Know what to build before you build it.", description },
+  twitter: { card: "summary_large_image", title: "Know what to build before you build it.", description: SITE_DESCRIPTION },
 };
 
 export default function RootLayout({

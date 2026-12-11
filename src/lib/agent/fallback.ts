@@ -42,6 +42,11 @@ export function fallbackReply(message: string): AgentReply {
       ], ["How much would it cost?", "Talk to a person"]);
     }
   }
+  if (/\b(ai|artificial intelligence|chatgpt|claude|llm|chatbot|automat\w*)\b/.test(text)) {
+    return reply("We help teams put AI to work through our AI development pipeline, built on Claude. I've opened the AI section. To price a project, start the assessment and choose \"AI for our team\".", [
+      { type: "show_section", section: "ai" },
+    ], ["Start the assessment", "Talk to a person"]);
+  }
   if (/\b(assessment|scope)\b/.test(text)) {
     return reply("Here's the assessment. Paste your website (or choose that you don't have one) and answer eight questions; you'll get a roadmap, timeline, and estimate.", [{ type: "start_assessment" }], ["Which product fits us?", "Talk to a person"]);
   }

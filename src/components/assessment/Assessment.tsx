@@ -124,7 +124,7 @@ function IntroPanel() {
       <AgentHeader>Free scoping assessment</AgentHeader>
       <h1 className="heading-hero text-ink">Know what to build before you build it.</h1>
       <p className="mt-7 text-[1.15rem] leading-[1.6] text-ink-soft max-w-[32rem]">
-        Software, IT, and marketing for churches, ministries, and nonprofits.
+        Software, AI, IT, and marketing for churches, ministries, and nonprofits.
       </p>
       <p className="mt-2 text-[1.02rem] leading-[1.6] text-graphite max-w-[32rem]">
         Paste your website. Answer eight questions. Get a roadmap, timeline, and cost.

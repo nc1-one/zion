@@ -13,6 +13,7 @@ import { SentimentPrototype } from "@/components/products/sentiment";
 import { SermonMakerPrototype } from "@/components/products/sermon";
 import { StorePrototype } from "@/components/products/store";
 import { PRODUCTS, type Product } from "@/lib/quotes";
+import { PRODUCT_SEO, SITE_NAME, SITE_URL, demoJsonLd, jsonLdHtml } from "@/lib/seo";
 
 // Only the app on this page ships to the browser.
 const APPS: Record<Product["id"], React.ComponentType> = {
@@ -39,14 +40,15 @@ const find = (id: string) => PRODUCTS.find((p) => p.id === id);
 export async function generateMetadata(props: { params: Promise<{ product: string }> }): Promise<Metadata> {
   const product = find((await props.params).product);
   if (!product) return {};
-  const title = `${product.name} live demo · Zion Systems & Build`;
-  const description = `${product.hook} Try ${product.name} with sample data: click through every screen, add records, approve things.`;
+  const { category, summary } = PRODUCT_SEO[product.id];
+  const title = `${product.name} demo: ${category}`;
+  const description = `${summary} Try the live demo with sample data.`;
   return {
     title,
     description,
     alternates: { canonical: demoPath(product.id) },
-    openGraph: { type: "website", url: demoPath(product.id), siteName: "Zion Systems & Build", title, description },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { type: "website", url: demoPath(product.id), siteName: SITE_NAME, title: `${title} · ${SITE_NAME}`, description },
+    twitter: { card: "summary_large_image", title: `${title} · ${SITE_NAME}`, description },
   };
 }
 
@@ -55,8 +57,11 @@ export default async function DemoPage(props: { params: Promise<{ product: strin
   if (!product) notFound();
   const App = APPS[product.id];
   return (
-    <DemoShell product={{ id: product.id, name: product.name }}>
-      <App />
-    </DemoShell>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(demoJsonLd(product.name, `${SITE_URL}${demoPath(product.id)}`))} />
+      <DemoShell product={{ id: product.id, name: product.name }}>
+        <App />
+      </DemoShell>
+    </>
   );
 }

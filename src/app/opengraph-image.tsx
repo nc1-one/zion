@@ -20,7 +20,7 @@ export default async function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1, letterSpacing: -3, maxWidth: 900 }}>Know what to build before you build it.</div>
-          <div style={{ fontSize: 30, color: "#9EA5AF", maxWidth: 900 }}>Software, IT, and marketing for churches, ministries, and faith-driven businesses.</div>
+          <div style={{ fontSize: 30, color: "#9EA5AF", maxWidth: 900 }}>Software, AI, IT, and marketing for churches, ministries, and faith-driven businesses.</div>
         </div>
         <div style={{ display: "flex", height: 6, width: 160, background: "#D9AE4F", borderRadius: 3 }} />
       </div>

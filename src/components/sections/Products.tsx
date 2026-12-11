@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronLeft, ChevronRight, ExternalLink, Lock, Pause, Play, Smartphone } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Lock, Pause, Play, Smartphone } from "lucide-react";
 import { useAssessment } from "@/components/assessment/AssessmentProvider";
 import { ProtoDriveProvider, type ProtoDrive, type StackEntry } from "@/components/products/drive";
 import { SHOWCASE, demoPath, type TourStep } from "@/components/products/showcase";
@@ -66,6 +66,7 @@ export function Products() {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [phoneOpen, setPhoneOpen] = useState(false);
+  const [insideOpen, setInsideOpen] = useState(false);
   const [target, setTarget] = useState(() => ({ key: 1, stack: firstStack(PRODUCTS[0].id) }));
   const [path, setPath] = useState("/");
   const [cursor, setCursor] = useState({ x: 0, y: 0, shown: false, tap: 0 });
@@ -269,40 +270,50 @@ export function Products() {
     <section id="products" className="py-24 md:py-32 px-5 md:px-10">
       <div className="max-w-[1240px] mx-auto">
         <div className="max-w-[40rem]">
-          <RevealHeading text="Software built with excellence, priced for the mission." className="heading-section text-ink" />
-          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ten apps, ready to run. Every demo below is live, and each opens full screen.</p>
+          <RevealHeading text="The Zion Suite" className="heading-section text-ink" />
+          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ten apps, one team behind them. Start with one and add more as you grow. Every demo below is live.</p>
         </div>
 
-        {/* Suite switcher */}
-        <div role="tablist" aria-label="Products" className="mt-12 border-y border-rule divide-y divide-rule">
-          {PRODUCT_GROUPS.map((group) => (
-            <div key={group.id} role="presentation" className="grid grid-cols-1 md:grid-cols-[11rem_minmax(0,1fr)] gap-x-6 gap-y-1 pt-4 md:pt-3">
-              <div className="annot text-mist md:pt-2.5">{group.label}</div>
-              <div role="presentation" className="flex flex-wrap gap-x-6 gap-y-0">
-                {PRODUCTS.filter((p) => p.group === group.id).map((p) => {
-                  const on = p.id === productId;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={on}
-                      aria-controls="product-stage"
-                      onClick={() => pickProduct(p.id)}
-                      className={cn(
-                        "relative py-2.5 text-[0.95rem] whitespace-nowrap transition-colors cursor-pointer",
-                        on ? "font-semibold text-ink" : "font-medium text-graphite hover:text-ink",
-                      )}
-                    >
-                      {p.name}
-                      {on && <motion.span layoutId="product-pick" className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-gold" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
-                    </button>
-                  );
-                })}
+        {/* The suite at a glance: pick an app like a launcher */}
+        <div role="tablist" aria-label="Apps in the Zion Suite" className="mt-10 sm:mt-12 flex flex-col gap-6 sm:gap-8">
+          {PRODUCT_GROUPS.map((group) => {
+            const apps = PRODUCTS.filter((p) => p.group === group.id);
+            return (
+              <div key={group.id} role="presentation">
+                <div role="presentation" className="flex items-baseline gap-3 pb-2.5 sm:pb-3 mb-1.5 sm:mb-2 border-b border-rule">
+                  <span className="text-[0.95rem] font-semibold text-ink">{group.label}</span>
+                  <span className="text-[0.8rem] text-mist">{apps.length} apps</span>
+                </div>
+                <div role="presentation" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 sm:gap-1.5">
+                  {apps.map((p) => {
+                    const on = p.id === productId;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={on}
+                        aria-controls="product-stage"
+                        onClick={() => pickProduct(p.id)}
+                        className={cn("group relative flex items-center gap-2.5 sm:gap-3 min-w-0 px-2.5 sm:px-3 py-2.5 sm:py-3 rounded-xl text-left cursor-pointer transition-colors", !on && "hover:bg-sheet/70")}
+                      >
+                        {on && <motion.span layoutId="product-pick" className="absolute inset-0 rounded-xl bg-sheet ring-1 ring-gold/50" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                        <span className="relative shrink-0 [&>svg]:w-7 [&>svg]:h-7 sm:[&>svg]:w-8 sm:[&>svg]:h-8" aria-hidden>
+                          {BRANDS[p.id].mark}
+                        </span>
+                        <span className="relative min-w-0">
+                          <span className={cn("block text-[0.88rem] sm:text-[0.9rem] leading-tight", on ? "font-semibold text-ink" : "font-medium text-ink-soft group-hover:text-ink")}>{p.name}</span>
+                          <span className="hidden sm:block mt-0.5 text-[0.76rem] leading-tight text-mist">{p.category}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
+        <p className="mt-5 text-[0.82rem] text-mist">Every app: {EVERY_PLAN.join(" · ")}</p>
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -317,9 +328,14 @@ export function Products() {
           >
             {/* Product header */}
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-6">
-              <div>
-                <h3 className="font-display text-[1.9rem] leading-none font-semibold tracking-[-0.03em] text-ink">{product.name}</h3>
-                <p className="mt-2 text-[0.98rem] text-graphite">{product.hook}</p>
+              <div className="flex items-center gap-4">
+                <span className="shrink-0 [&>svg]:w-11 [&>svg]:h-11" aria-hidden>
+                  {BRANDS[product.id].mark}
+                </span>
+                <div>
+                  <h3 className="font-display text-[1.9rem] leading-none font-semibold tracking-[-0.03em] text-ink">{product.name}</h3>
+                  <p className="mt-2 text-[0.98rem] text-graphite">{product.hook}</p>
+                </div>
               </div>
               <div className="flex items-center gap-5">
                 <span className="hidden sm:inline font-mono text-[0.75rem] text-mist">{product.platforms}</span>
@@ -542,31 +558,57 @@ export function Products() {
 
             )}
 
-            {/* What's inside: each capability opens its screen in the demo */}
+            {/* What's inside: closed by default; each capability opens its screen in the demo */}
             {show.features.length > 0 && (
-              <div className="mt-12">
-                <h4 className="heading-card text-ink">What&rsquo;s inside</h4>
-                <p className="mt-1 text-[0.85rem] text-mist">Pick one to see it in the demo.</p>
-                <ul className="mt-5 grid grid-cols-1 md:grid-cols-2 md:gap-x-10 border-t border-rule">
-                  {show.features.map((f) => (
-                    <li key={f.label} className="border-b border-rule">
-                      <button type="button" onClick={() => jump(f.stack)} className="group w-full flex items-start justify-between gap-4 py-3.5 text-left cursor-pointer">
-                        <span className="min-w-0">
-                          <span className="block text-[0.95rem] font-medium text-ink">{f.label}</span>
-                          <span className="block text-[0.85rem] leading-snug text-graphite mt-0.5">{f.detail}</span>
-                        </span>
-                        <span className="shrink-0 mt-0.5 flex items-center gap-1 text-[0.78rem] text-mist opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
-                          Show <ArrowUp size={13} />
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+              <div className="mt-10 border-y border-rule">
+                <h4>
+                  <button
+                    type="button"
+                    aria-expanded={insideOpen}
+                    aria-controls="whats-inside"
+                    onClick={() => setInsideOpen((o) => !o)}
+                    className="group w-full flex items-center justify-between gap-4 py-4 text-left cursor-pointer"
+                  >
+                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="heading-card text-ink">What&rsquo;s inside</span>
+                      <span className="text-[0.85rem] text-mist">{show.features.length} features. Pick one to see it in the demo.</span>
+                    </span>
+                    <ChevronDown size={18} className={cn("shrink-0 text-graphite group-hover:text-ink transition-transform duration-300", insideOpen && "rotate-180")} />
+                  </button>
+                </h4>
+                <AnimatePresence initial={false}>
+                  {insideOpen && (
+                    <motion.div
+                      id="whats-inside"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10 border-t border-rule pb-3">
+                        {show.features.map((f) => (
+                          <li key={f.label} className="border-b border-rule-soft">
+                            <button type="button" onClick={() => jump(f.stack)} className="group w-full flex items-start justify-between gap-4 py-3.5 text-left cursor-pointer">
+                              <span className="min-w-0">
+                                <span className="block text-[0.95rem] font-medium text-ink">{f.label}</span>
+                                <span className="block text-[0.85rem] leading-snug text-graphite mt-0.5">{f.detail}</span>
+                              </span>
+                              <span className="shrink-0 mt-0.5 flex items-center gap-1 text-[0.78rem] text-mist opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                                Show <ArrowUp size={13} />
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             )}
 
             {/* Plan builder and price */}
-            <div className="mt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_23rem] gap-10 lg:gap-14 items-start">
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_23rem] gap-10 lg:gap-14 items-start">
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h4 className="heading-card text-ink">Build your plan</h4>
@@ -621,8 +663,6 @@ export function Products() {
                 <dl className="mt-8 grid grid-cols-1 sm:grid-cols-[7.5rem_1fr] gap-x-6 gap-y-2.5 text-[0.85rem] border-t border-rule pt-6">
                   <dt className="text-mist">Works with</dt>
                   <dd className="text-ink-soft">{product.integrations.join(", ")}</dd>
-                  <dt className="text-mist">Every plan</dt>
-                  <dd className="text-ink-soft">{EVERY_PLAN.join(", ")}</dd>
                   {product.note && (
                     <>
                       <dt className="text-mist">Note</dt>

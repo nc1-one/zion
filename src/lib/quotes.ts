@@ -19,6 +19,7 @@ export interface Product {
   group: "church" | "org";
   name: string;
   hook: string; // the problem visitors recognise
+  category: string; // what the app is for, in a few words
   integrations: string[];
   platforms: string;
   modules: ProductModule[];
@@ -27,8 +28,8 @@ export interface Product {
 }
 
 export const PRODUCT_GROUPS = [
-  { id: "church", label: "For churches" },
-  { id: "org", label: "For NGOs and businesses" },
+  { id: "church", label: "Church suite" },
+  { id: "org", label: "NGO and business suite" },
 ] as const;
 
 // What every plan ships with.
@@ -40,6 +41,7 @@ export const PRODUCTS: Product[] = [
     group: "church",
     name: "Church OS",
     hook: "Member records scattered across spreadsheets.",
+    category: "Members and giving",
     integrations: ["GCash", "Maya", "PayMongo", "Google Workspace", "Mailchimp"],
     platforms: "Web, iOS, Android",
     modules: [
@@ -65,6 +67,7 @@ export const PRODUCTS: Product[] = [
     group: "church",
     name: "AI Church Pipeline",
     hook: "Guests visit once and disappear.",
+    category: "Guest follow-up",
     integrations: ["Church OS", "SMS", "Gmail", "Outlook", "Google Forms"],
     platforms: "Web, iOS, Android",
     modules: [
@@ -90,6 +93,7 @@ export const PRODUCTS: Product[] = [
     group: "church",
     name: "Sermon Maker",
     hook: "Slides and handouts made late on Saturday.",
+    category: "Slides and handouts",
     integrations: ["ProPresenter", "PowerPoint", "Keynote", "Google Drive", "YouTube"],
     platforms: "Web",
     modules: [
@@ -115,6 +119,7 @@ export const PRODUCTS: Product[] = [
     group: "church",
     name: "Bible Study Groups",
     hook: "Struggling groups go unnoticed.",
+    category: "Small groups",
     integrations: ["Church OS", "Viber", "SMS", "Google Calendar"],
     platforms: "Web, iOS, Android",
     modules: [
@@ -140,6 +145,7 @@ export const PRODUCTS: Product[] = [
     group: "church",
     name: "Church HRIS",
     hook: "Payroll and leave tracked by hand.",
+    category: "Staff and payroll",
     integrations: ["Bank payroll files", "Google Workspace", "Xero", "QuickBooks"],
     platforms: "Web, iOS, Android",
     modules: [
@@ -165,6 +171,7 @@ export const PRODUCTS: Product[] = [
     group: "org",
     name: "HubSpot for NGOs",
     hook: "Donor history spread across inboxes.",
+    category: "CRM setup",
     integrations: ["HubSpot", "GCash", "PayMongo", "WordPress", "Google Workspace"],
     platforms: "Your HubSpot account",
     modules: [
@@ -190,6 +197,7 @@ export const PRODUCTS: Product[] = [
     group: "org",
     name: "Donors & Impact",
     hook: "Donors give once and never hear what happened.",
+    category: "Fundraising",
     integrations: ["GCash", "Maya", "PayMongo", "Mailchimp", "Xero", "Google Workspace"],
     platforms: "Web, donor app on iOS and Android",
     modules: [
@@ -217,6 +225,7 @@ export const PRODUCTS: Product[] = [
     group: "org",
     name: "SME ERP",
     hook: "Customers find your stockouts first.",
+    category: "Inventory and orders",
     integrations: ["Xero", "QuickBooks", "GCash", "Maya", "Barcode scanners"],
     platforms: "Web, Android (warehouse)",
     modules: [
@@ -242,6 +251,7 @@ export const PRODUCTS: Product[] = [
     group: "org",
     name: "Online Store",
     hook: "Orders come in through chat and get lost.",
+    category: "E-commerce",
     integrations: ["GCash", "Maya", "PayMongo", "LBC", "J&T Express", "Grab Express", "Facebook and Instagram"],
     platforms: "Storefront, admin, iOS and Android",
     modules: [
@@ -269,6 +279,7 @@ export const PRODUCTS: Product[] = [
     group: "org",
     name: "Sentiment Analysis",
     hook: "The complaint trends before you hear about it.",
+    category: "Social listening",
     integrations: ["Facebook", "Instagram", "X", "TikTok", "YouTube", "LinkedIn", "Reddit", "Google reviews", "Slack", "Google Workspace"],
     platforms: "Web, alerts app on iOS and Android, API",
     modules: [
