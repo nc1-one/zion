@@ -6,7 +6,6 @@ import { ArrowRight, Check } from "lucide-react";
 import { useAssessment } from "@/components/assessment/AssessmentProvider";
 import { Button } from "@/components/ui/Button";
 import { RegionSelect, useRegion } from "@/components/ui/RegionSelect";
-import { CountUp, Reveal } from "@/components/ui/motion";
 import { CurrencySelect, RateNote, useCurrency } from "@/components/ui/Currency";
 import {
   DEV_TEAM,
@@ -35,21 +34,18 @@ export function ManagedIT() {
   const [term, setTerm] = useState<ItTermId>("12m");
   const [region] = useRegion();
   const estimate = managedItEstimate(size, services, dev, term, region);
-  const { currency, convert, format } = useCurrency();
+  const { convert, format } = useCurrency();
   const monthly = convert(estimate.monthly);
 
   const toggle = (id: ItServiceId) => setServices((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
 
   return (
-    <Reveal className="mt-24">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <h3 className="font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
-            No IT team? We&apos;ll be your IT team.
-          </h3>
-          <p className="mt-3 text-[1.02rem] text-graphite">And your dev team, when you need one.</p>
-        </div>
-        <span className="text-[0.82rem] text-mist">Managed IT · monthly plan</span>
+    <div className="mt-24">
+      <div className="max-w-[40rem] mb-8">
+        <h3 className="font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">Managed IT</h3>
+        <p className="mt-3 text-[1.05rem] leading-relaxed text-graphite">
+          No IT person on staff? For a monthly fee we act as your IT team, and we can add developers when you need them.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] rounded-[20px] ring-1 ring-rule overflow-hidden">
@@ -148,7 +144,7 @@ export function ManagedIT() {
 
           <div className="mt-auto pt-10" aria-live="polite">
             <div className="font-display text-[2.8rem] leading-none font-semibold tracking-[-0.04em] text-ink">
-              <CountUp key={currency} value={monthly} format={format} />
+              {format(monthly)}
               <span className="text-[1rem] font-body font-normal tracking-normal text-graphite"> / month</span>
             </div>
             <div className="mt-2 text-[0.85rem] text-graphite">
@@ -161,6 +157,6 @@ export function ManagedIT() {
           </div>
         </div>
       </div>
-    </Reveal>
+    </div>
   );
 }

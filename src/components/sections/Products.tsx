@@ -12,7 +12,7 @@ import { BRANDS } from "@/components/products/brands";
 import { Button } from "@/components/ui/Button";
 import { RegionSelect, useRegion } from "@/components/ui/RegionSelect";
 import { CurrencySelect, RateNote, useCurrency } from "@/components/ui/Currency";
-import { CountUp, RevealHeading } from "@/components/ui/motion";
+import { SectionHeading } from "@/components/ui/motion";
 import { weeksLabel } from "@/lib/assessment/format";
 import { EVERY_PLAN, PRODUCTS, PRODUCT_GROUPS, productEstimate, productQuote, type Product } from "@/lib/quotes";
 import { cn } from "@/lib/utils";
@@ -90,7 +90,7 @@ export function Products() {
   const tierId = tiers[product.id] ?? product.tiers.options[0].id;
   const [region] = useRegion();
   const estimate = productEstimate(product, selected, tierId, region);
-  const { currency, convert, format } = useCurrency();
+  const { convert, format } = useCurrency();
   const Prototype = PROTOTYPES[product.id];
 
   const onPath = useCallback((p: string) => {
@@ -270,8 +270,8 @@ export function Products() {
     <section id="products" className="py-24 md:py-32 px-5 md:px-10">
       <div className="max-w-[1240px] mx-auto">
         <div className="max-w-[40rem]">
-          <RevealHeading text="The Zion Suite" className="heading-section text-ink" />
-          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ten apps, one team behind them. Start with one and add more as you grow. Every demo below is live.</p>
+          <SectionHeading text="The Zion Suite" className="heading-section text-ink" />
+          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ten apps for churches, NGOs, and small businesses. Start with the one you need and add others later. The demos below run on sample data, so try anything.</p>
         </div>
 
         {/* The suite at a glance: pick an app like a launcher */}
@@ -338,7 +338,7 @@ export function Products() {
                 </div>
               </div>
               <div className="flex items-center gap-5">
-                <span className="hidden sm:inline font-mono text-[0.75rem] text-mist">{product.platforms}</span>
+                <span className="hidden sm:inline text-[0.82rem] text-mist">{product.platforms}</span>
                 <a
                   href={demoPath(product.id)}
                   target="_blank"
@@ -373,7 +373,7 @@ export function Products() {
                 <ProductPhone id={product.id} accent={show.accent} />
               </div>
             ) : (
-              <div ref={playerRef} className="rounded-[20px] bg-[#05070A] ring-1 ring-white/10 p-1.5 shadow-[0_60px_120px_-50px_rgba(0,0,0,0.95)]">
+              <div ref={playerRef} className="rounded-[20px] bg-[#05070A] ring-1 ring-white/10 p-1.5">
                 <div
                   ref={frameRef}
                   className="relative rounded-[15px] overflow-hidden bg-[#E9ECF1]"
@@ -514,7 +514,7 @@ export function Products() {
                       </AnimatePresence>
                     </div>
                     <div className="hidden sm:flex items-center gap-1 shrink-0">
-                      <span className="font-mono text-[0.72rem] text-mist mr-2">
+                      <span className="text-[0.75rem] tabular-nums text-mist mr-2">
                         {step + 1} / {show.tour.length}
                       </span>
                       <button type="button" aria-label="Previous step" onClick={() => goTo((step - 1 + show.tour.length) % show.tour.length)} className="w-8 h-8 rounded-lg text-graphite hover:text-ink hover:bg-white/5 flex items-center justify-center cursor-pointer">
@@ -682,7 +682,7 @@ export function Products() {
                   <div>
                     <dt className="text-[0.78rem] text-mist">Setup, one-time</dt>
                     <dd className="mt-1 font-display text-[2.4rem] leading-none font-semibold tracking-[-0.04em] text-ink">
-                      <CountUp key={currency} value={convert(estimate.setupTotal)} format={format} />
+                      {format(convert(estimate.setupTotal))}
                     </dd>
                   </div>
                   <div>
@@ -690,7 +690,7 @@ export function Products() {
                     <dd className="mt-1 font-display text-[2.4rem] leading-none font-semibold tracking-[-0.04em] text-ink">
                       {estimate.monthlyTotal ? (
                         <>
-                          <CountUp key={currency} value={convert(estimate.monthlyTotal)} format={format} />
+                          {format(convert(estimate.monthlyTotal))}
                           <span className="text-[0.95rem] font-body font-normal tracking-normal text-graphite"> / month</span>
                         </>
                       ) : (
@@ -704,7 +704,7 @@ export function Products() {
                 <Button className="mt-6 w-full justify-center" onClick={() => sendQuote(productQuote(product, selected, tierId, region))}>
                   Request a quote <ArrowRight size={16} />
                 </Button>
-                <p className="mt-4 pt-4 border-t border-rule text-[0.8rem] text-gold-bright">About 45% less than a typical agency or commercial product</p>
+                <p className="mt-4 pt-4 border-t border-rule text-[0.8rem] text-graphite">About 45% less than a typical agency or commercial product</p>
               </aside>
             </div>
           </motion.div>

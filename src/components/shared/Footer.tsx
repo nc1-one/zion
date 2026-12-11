@@ -20,7 +20,7 @@ export function Footer() {
           ))}
         </nav>
 
-        <div className="text-[0.8rem] text-mist">Frameworks for a higher purpose · © {new Date().getFullYear()} Zion Systems</div>
+        <div className="text-[0.8rem] text-mist">Manila, Philippines · © {new Date().getFullYear()} Zion Systems &amp; Build</div>
       </div>
     </footer>
   );

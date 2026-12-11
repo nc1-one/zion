@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-links";
-import { ScrollProgress } from "@/components/ui/motion";
 
 // Jump to the assessment and put the cursor in the website field.
 function focusAssessment(e: React.MouseEvent) {
@@ -72,8 +71,7 @@ export function Navbar() {
           hidden && !isMenuOpen && "-translate-y-full",
         )}
       >
-        <ScrollProgress />
-        <a href="#assessment" className="flex items-center gap-3 no-underline" onClick={() => setIsMenuOpen(false)}>
+                <a href="#assessment" className="flex items-center gap-3 no-underline" onClick={() => setIsMenuOpen(false)}>
           <Image src="/logo.png" alt="" width={32} height={32} priority className="w-8 h-8 object-contain" />
           <span className="font-brand text-[1.3rem] font-bold leading-none text-ink">
             Zion <span className="text-gold-deep">Systems &amp; Build</span>

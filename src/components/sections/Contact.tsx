@@ -1,6 +1,6 @@
 "use client";
 
-import { RevealHeading } from "@/components/ui/motion";
+import { SectionHeading } from "@/components/ui/motion";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, FileText, Loader2, Send, X } from "lucide-react";
@@ -92,7 +92,7 @@ export function Contact() {
     <section id="contact" className="py-24 md:py-32 px-5 md:px-10 bg-paper border-t border-rule">
       <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-12 lg:gap-16">
         <div>
-          <RevealHeading key={attachment ?? "none"} text={scope ? "Send us your scope" : attachedQuote ? "Send us your quote" : "Talk to the team"} className="heading-section text-ink" />
+          <SectionHeading key={attachment ?? "none"} text={scope ? "Send us your scope" : attachedQuote ? "Send us your quote" : "Talk to the team"} className="heading-section text-ink" />
           <p className="mt-6 text-[1.1rem] leading-[1.6] text-graphite max-w-[32rem]">
             {scope || attachedQuote ? `Your ${scope ? "scope" : "quote"} is attached.` : "Tell us what you want to build."}
           </p>
