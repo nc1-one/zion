@@ -17,10 +17,8 @@ import {
 import { surveyNotes } from "@/lib/assessment/survey";
 import { formatDate, hostOf, weeksLabel } from "@/lib/assessment/format";
 import { useCurrency } from "@/components/ui/Currency";
-import { PHASES } from "@/lib/assessment/types";
 import { serviceTitle } from "@/lib/assessment/services";
 import { cn } from "@/lib/utils";
-import { CountUp } from "@/components/ui/motion";
 import { Check } from "lucide-react";
 import { SAMPLE_SCOPE } from "@/lib/assessment/sample";
 import { regionOf } from "@/lib/quotes";
@@ -53,7 +51,7 @@ export function ScopeSheet() {
       id="scope-sheet"
       aria-live="polite"
       aria-busy={stage === "drafting"}
-      className="proto-light relative bg-sheet rounded-[14px] shadow-[0_50px_100px_-40px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.06)]"
+      className="proto-light relative bg-sheet rounded-[14px] ring-1 ring-white/10 overflow-hidden"
       style={brandStyle("#8A6A1F")}
     >
       <header className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3 border-b border-rule">
@@ -163,7 +161,6 @@ export function ScopeSheet() {
                   <div key={phase.key}>
                     <div className="flex items-baseline justify-between gap-3 pb-1.5 border-b border-rule">
                       <span className="text-[0.8rem] font-semibold text-ink">
-                        <span className="font-display text-gold-deep mr-1.5">{PHASES.find((p) => p.key === phase.key)!.numeral}</span>
                         {phase.name}
                       </span>
                       <span className="text-[0.72rem] text-graphite">{weeksLabel(phase.weeks)}</span>
@@ -211,13 +208,13 @@ export function ScopeSheet() {
 
       {/* Title block, as on a drawing sheet */}
       <footer className="grid grid-cols-2 sm:grid-cols-[1fr_1fr_1fr_1.4fr] border-t border-rule text-left">
-        <TitleCell label="Prepared by" value={done ? (proposal.source === "agent" ? "Zion Agent" : "Zion estimator") : "Zion Agent"} />
+        <TitleCell label="Prepared by" value="Zion Systems" />
         <TitleCell label="Date" value={done ? formatDate(proposal.createdAt) : sample ? "Example" : null} />
         <TitleCell label="Timeline" value={done ? weeksLabel(proposal.totalWeeks) : sample ? weeksLabel(SAMPLE_SCOPE.totalWeeks) : null} />
         <div className="col-span-2 sm:col-span-1 px-5 sm:px-6 py-3.5 border-t sm:border-t-0 sm:border-l border-rule bg-gold-wash/60">
-          <div className="annot text-gold-deep">Estimated investment</div>
+          <div className="annot text-gold-deep">Estimated cost</div>
           <div className={cn("font-display text-[1.9rem] leading-none font-semibold mt-1", done || sample ? "text-ink" : "text-mist")}>
-            {done ? <CountUp key={currency} value={convert(proposal.totalCost)} format={format} /> : sample ? price(SAMPLE_SCOPE.totalCost * regionOf(answers.region ?? "manila").factor) : currency === "PHP" ? "₱ —" : "$ —"}
+            {done ? format(convert(proposal.totalCost)) : sample ? price(SAMPLE_SCOPE.totalCost * regionOf(answers.region ?? "manila").factor) : currency === "PHP" ? "₱ —" : "$ —"}
           </div>
         </div>
       </footer>

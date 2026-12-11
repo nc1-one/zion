@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, FileDown, Loader2, RotateCcw, Send } from "lucide-react";
 import { useAssessment } from "./AssessmentProvider";
 import { ScopeSheet } from "./ScopeSheet";
 import { AgentMascot, type AgentMood } from "@/components/agent/AgentMascot";
 import { Button } from "@/components/ui/Button";
-import { CountUp } from "@/components/ui/motion";
 import {
   AUDIENCE_SIZES,
   BUILD_TYPES,
@@ -56,12 +55,9 @@ const STEPS: Step[] = [
 
 export function Assessment() {
   const { stage } = useAssessment();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const sheetY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
   return (
-    <section ref={sectionRef} id="assessment" className="relative pt-[calc(var(--nav-height)+3rem)] md:pt-[calc(var(--nav-height)+5rem)] pb-24 md:pb-32 px-5 md:px-10 overflow-clip">
+    <section id="assessment" className="relative pt-[calc(var(--nav-height)+3rem)] md:pt-[calc(var(--nav-height)+5rem)] pb-24 md:pb-32 px-5 md:px-10 overflow-clip">
       <div className="relative max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-10 lg:gap-16 items-start">
         <div className="lg:sticky lg:top-[calc(var(--nav-height)+2rem)]">
           {/* No entrance animation on first paint: the headline is the page's largest element. */}
@@ -80,9 +76,7 @@ export function Assessment() {
             </motion.div>
           </AnimatePresence>
         </div>
-        <motion.div style={{ y: stage === "intro" ? sheetY : 0 }}>
-          <ScopeSheet />
-        </motion.div>
+        <ScopeSheet />
       </div>
     </section>
   );
@@ -121,13 +115,12 @@ function IntroPanel() {
 
   return (
     <div>
-      <AgentHeader>Free scoping assessment</AgentHeader>
       <h1 className="heading-hero text-ink">Know what to build before you build it.</h1>
       <p className="mt-7 text-[1.15rem] leading-[1.6] text-ink-soft max-w-[32rem]">
         Software, AI, IT, and marketing for churches, ministries, and nonprofits.
       </p>
       <p className="mt-2 text-[1.02rem] leading-[1.6] text-graphite max-w-[32rem]">
-        Paste your website. Answer eight questions. Get a roadmap, timeline, and cost.
+        Enter your website and answer eight questions. You&rsquo;ll get a free roadmap, timeline, and price for your project.
       </p>
 
       <form onSubmit={submit} className="mt-8 max-w-[34rem]" noValidate>
@@ -426,7 +419,7 @@ function DraftingPanel() {
 
 function DonePanel() {
   const { proposal, editAnswers, reset, setAttachment } = useAssessment();
-  const { currency, convert, format } = useCurrency();
+  const { convert, format } = useCurrency();
   if (!proposal) return null;
 
   const send = () => {
@@ -448,9 +441,9 @@ function DonePanel() {
 
       <dl className="mt-7 grid grid-cols-2 max-w-[32rem] border border-rule rounded-xl bg-sheet overflow-hidden">
         <div className="px-4 py-3 bg-gold-wash">
-          <dt className="annot text-gold-deep">Estimated investment</dt>
+          <dt className="annot text-gold-deep">Estimated cost</dt>
           <dd className="font-display text-[1.8rem] font-semibold text-ink leading-tight mt-0.5">
-            <CountUp key={currency} value={convert(proposal.totalCost)} format={format} />
+            {format(convert(proposal.totalCost))}
           </dd>
         </div>
         <div className="px-4 py-3 border-l border-rule">

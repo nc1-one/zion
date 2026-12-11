@@ -159,13 +159,10 @@ export function ZionAgent() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             aria-label="Ask Zion Agent"
-            className="group fixed bottom-5 right-5 z-50 flex items-center h-12 px-[15px] rounded-full bg-sheet ring-1 ring-rule text-[0.88rem] font-medium text-ink shadow-[0_20px_40px_-16px_rgba(0,0,0,0.9)] hover:ring-gold/60 transition-[box-shadow] cursor-pointer print:hidden"
+            className="group fixed bottom-5 right-5 z-50 flex items-center h-12 px-[15px] rounded-full bg-sheet ring-1 ring-rule text-[0.88rem] font-medium text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)] hover:ring-mist transition-[box-shadow] cursor-pointer print:hidden"
           >
             {/* Compact so it never covers prices; the label opens on hover or focus, and stays open on wide screens. */}
-            <span className="relative shrink-0">
-              <MessageCircle size={18} aria-hidden />
-              <AgentMascot className="absolute -top-1 -right-1" />
-            </span>
+            <MessageCircle size={18} className="shrink-0" aria-hidden />
             <span
               className="max-w-0 ml-0 opacity-0 overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] duration-300 motion-reduce:transition-none group-hover:max-w-[9rem] group-hover:ml-2.5 group-hover:opacity-100 group-focus-visible:max-w-[9rem] group-focus-visible:ml-2.5 group-focus-visible:opacity-100 min-[1640px]:max-w-[9rem] min-[1640px]:ml-2.5 min-[1640px]:opacity-100"
               aria-hidden
@@ -185,13 +182,13 @@ export function ZionAgent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed z-50 inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[400px] sm:h-[min(640px,calc(100vh-6rem))] flex flex-col bg-sheet sm:rounded-[20px] ring-1 ring-rule shadow-[0_40px_80px_-24px_rgba(0,0,0,0.95)] overflow-hidden origin-bottom-right print:hidden"
+            className="fixed z-50 inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[400px] sm:h-[min(640px,calc(100vh-6rem))] flex flex-col bg-sheet sm:rounded-[20px] ring-1 ring-rule shadow-[0_16px_48px_-16px_rgba(0,0,0,0.85)] overflow-hidden origin-bottom-right print:hidden"
           >
             <div className="flex items-center gap-3 px-5 h-16 border-b border-rule shrink-0">
               <AgentMascot mood={busy ? "thinking" : "idle"} />
               <div className="flex-1 min-w-0 leading-tight">
                 <div className="text-[0.95rem] font-semibold text-ink">Zion Agent</div>
-                <div className="text-[0.75rem] text-mist">Sales and support · replies in seconds</div>
+                <div className="text-[0.75rem] text-mist">Questions about products, prices, or projects</div>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="w-9 h-9 -mr-2 rounded-lg flex items-center justify-center text-graphite hover:text-ink hover:bg-raised cursor-pointer">
                 <X size={18} />

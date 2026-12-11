@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { useAssessment } from "@/components/assessment/AssessmentProvider";
 import { BRANDS } from "@/components/products/brands";
 import { Button } from "@/components/ui/Button";
 import { PRODUCTS, type Product } from "@/lib/quotes";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 // The AI development pipeline, in the order a project runs.
 const STEPS = [
@@ -16,7 +14,7 @@ const STEPS = [
   { title: "Set guardrails", detail: "What the AI may see, and what a person approves." },
   { title: "Build on Claude", detail: "Connected to the tools you already use." },
   { title: "Test on real work", detail: "Checked against your team before it goes live." },
-  { title: "Train and support", detail: "Your staff learn it. We stay to improve it." },
+  { title: "Train and support", detail: "We train your staff, then keep improving it." },
 ];
 
 const USES = [
@@ -31,7 +29,6 @@ const AI_APPS: Product["id"][] = ["pipeline", "sermon", "sentiment"];
 
 export function AIDevelopment() {
   const { preset, prefillContact } = useAssessment();
-  const reduce = useReducedMotion();
 
   const showApp = (id: Product["id"]) => {
     window.dispatchEvent(new CustomEvent("zion:show-product", { detail: id }));
@@ -41,16 +38,7 @@ export function AIDevelopment() {
     <section id="ai" className="py-24 md:py-32 px-5 md:px-10 bg-gold-wash border-t border-gold/25">
       <div className="max-w-[1240px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-x-16 gap-y-6 items-end">
-          <motion.h2
-            className="heading-section text-ink"
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            AI is here.
-            <span className="block text-gold-bright">Use it for the Kingdom.</span>
-          </motion.h2>
+          <h2 className="heading-section text-ink max-w-[15ch]">AI is here. Use it for the Kingdom.</h2>
           <div>
             <p className="text-[1.1rem] leading-relaxed text-ink-soft max-w-[30rem]">
               We help your team put AI to work through our AI development pipeline, built on Claude by Anthropic.
@@ -66,34 +54,18 @@ export function AIDevelopment() {
           </div>
         </div>
 
-        {/* The pipeline: a real sequence, left to right */}
+        {/* The pipeline, in the order a project runs */}
         <div className="mt-16 md:mt-20">
           <h3 className="text-[0.82rem] font-medium text-mist">Our AI development pipeline</h3>
-          <ol className="relative mt-4 grid grid-cols-1 lg:grid-cols-5 border-t border-gold/20">
-            <motion.span
-              aria-hidden
-              className="hidden lg:block absolute left-0 right-0 -top-px h-px bg-gold origin-left"
-              initial={{ scaleX: reduce ? 1 : 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: reduce ? 0 : 1.4, ease: EASE }}
-            />
+          <ol className="mt-4 grid grid-cols-1 lg:grid-cols-5 lg:gap-x-8 border-t border-gold/20 lg:border-t-0">
             {STEPS.map((step, i) => (
-              <motion.li
-                key={step.title}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: reduce ? 0 : 0.15 + i * 0.12, ease: EASE }}
-                className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] lg:block py-5 lg:pt-7 lg:pb-0 lg:pr-6 border-b border-gold/15 lg:border-b-0"
-              >
-                <span aria-hidden className="hidden lg:block absolute -top-[4px] left-0 w-[7px] h-[7px] rounded-full bg-gold" />
-                <span className="font-mono text-[0.8rem] leading-[1.6rem] lg:leading-none text-gold-bright">{String(i + 1).padStart(2, "0")}</span>
-                <span className="lg:block lg:mt-3">
-                  <span className="block text-[1.1rem] font-semibold tracking-[-0.015em] text-ink">{step.title}</span>
+              <li key={step.title} className="grid grid-cols-[2rem_minmax(0,1fr)] lg:block py-5 border-b border-gold/15 lg:border-b-0 lg:border-t lg:border-gold/30">
+                <span className="text-[0.95rem] font-semibold tabular-nums text-gold-bright">{i + 1}</span>
+                <span className="lg:block lg:mt-2">
+                  <span className="block text-[1.05rem] font-semibold tracking-[-0.01em] text-ink">{step.title}</span>
                   <span className="block mt-1 text-[0.9rem] leading-snug text-graphite">{step.detail}</span>
                 </span>
-              </motion.li>
+              </li>
             ))}
           </ol>
         </div>

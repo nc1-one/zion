@@ -2,9 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { RevealHeading } from "@/components/ui/motion";
+import { SectionHeading } from "@/components/ui/motion";
 import { cn } from "@/lib/utils";
 
 interface Project {
@@ -25,7 +24,7 @@ const PROJECTS: Project[] = [
   { title: "Glassbox Philippines", kind: "Inventory and ordering system", image: "/images/glassbox-site.png" },
 ];
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
       <span className={cn("relative block overflow-hidden rounded-[14px] bg-sheet ring-1 ring-rule", project.featured ? "aspect-[16/10]" : "aspect-[4/3]")}>
@@ -34,7 +33,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           alt={`Screenshot of ${project.title}`}
           fill
           sizes={project.featured ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
-          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="object-cover object-top transition-opacity group-hover:opacity-90"
         />
       </span>
       <span className="mt-4 flex items-start justify-between gap-4">
@@ -52,11 +51,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, delay: (index % 4) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+    <li
       className={project.featured ? "lg:col-span-2" : undefined}
     >
       {project.href ? (
@@ -66,7 +61,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       ) : (
         <div className="group">{body}</div>
       )}
-    </motion.li>
+    </li>
   );
 }
 
@@ -74,13 +69,13 @@ export function Portfolio() {
   return (
     <section id="work" className="py-24 md:py-32 px-5 md:px-10">
       <div className="max-w-[1240px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <RevealHeading text="Selected work" className="heading-section text-ink" />
-          <p className="text-[1.05rem] text-graphite">Live and in use.</p>
+        <div className="max-w-[40rem]">
+          <SectionHeading text="Selected work" className="heading-section text-ink" />
+          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Sites and apps we&rsquo;ve built that are live today.</p>
         </div>
         <ul className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-          {PROJECTS.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.title} project={project} />
           ))}
         </ul>
       </div>
