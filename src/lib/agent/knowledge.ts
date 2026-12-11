@@ -40,7 +40,7 @@ ${SERVICES.map((s) => `- ${s.title}: ${s.desc} Includes ${s.includes.join(", ")}
 
 AI Development (section "ai")
 - Zion helps teams use AI through its AI development pipeline, built on Claude by Anthropic: find the repeat work, set guardrails on what the AI sees and what a person approves, build on Claude, test on real work, then train the team and support it.
-- To price an AI project, start the assessment and choose "AI for our team".
+- To price an AI project, start the assessment and choose "AI assistants and automation".
 
 The Zion Suite: ten ready-made apps in two suites, church and NGO/business (each has a live demo on the page; every plan includes ${EVERY_PLAN.join(", ").toLowerCase()})
 ${productsText()}
