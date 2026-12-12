@@ -10,7 +10,7 @@ export default async function AppleIcon() {
   const logo = await readFile(join(process.cwd(), "public/logo.png"), "base64");
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#0A0C10" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#FFFFFF" }}>
         <img src={`data:image/png;base64,${logo}`} width={136} height={136} alt="" />
       </div>
     ),
