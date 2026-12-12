@@ -4,7 +4,7 @@ import { AssessmentProvider } from "@/components/assessment/AssessmentProvider";
 import { Assessment } from "@/components/assessment/Assessment";
 import { Value } from "@/components/sections/Value";
 import { Products } from "@/components/sections/Products";
-import { AIDevelopment } from "@/components/sections/AIDevelopment";
+import { KingdomAgents } from "@/components/sections/KingdomAgents";
 import { Offerings } from "@/components/sections/Offerings";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { About } from "@/components/sections/About";
@@ -29,11 +29,11 @@ export default async function Home() {
         <Navbar />
         <main className="min-h-screen">
           <Assessment />
-          <Value />
-          <Products />
-          <AIDevelopment />
+          <KingdomAgents />
           <Offerings />
           <Portfolio />
+          <Value />
+          <Products />
           <About />
           <Contact />
         </main>

@@ -82,6 +82,32 @@
 }
 
 @layer components {
+  /* Light windows inside a black band, such as the AI agent demos */
+  .theme-light {
+    --color-night: #FFFFFF;
+    --color-paper: #F7F7F5;
+    --color-sheet: #FFFFFF;
+    --color-raised: #F1F1EE;
+    --color-ink: #0E1013;
+    --color-ink-soft: #2E3238;
+    --color-graphite: #4D535C;
+    --color-mist: #666C75;
+    --color-rule: #E2E2DD;
+    --color-rule-soft: #ECECE8;
+    --color-gold: #D9AE4F;
+    --color-gold-hover: #CDA040;
+    --color-on-gold: #0E1013;
+    --color-gold-bright: #6E5316;
+    --color-gold-deep: #85651C;
+    --color-gold-wash: #FBF6E9;
+    --color-good: #0B7445;
+    --color-warn: #8A5D00;
+    --color-danger: #B42318;
+    --color-danger-wash: #FDF1EF;
+    color: var(--color-ink);
+    color-scheme: light;
+  }
+
   /* Black bands on the white site: the AI section and the footer */
   .theme-dark {
     --color-night: #0A0C10;
