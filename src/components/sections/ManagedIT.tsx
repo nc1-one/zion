@@ -84,7 +84,7 @@ export function ManagedIT() {
                       on ? "ring-gold/70 bg-sheet text-ink" : "ring-rule text-graphite hover:text-ink hover:ring-mist",
                     )}
                   >
-                    <span className={cn("w-[18px] h-[18px] rounded-[6px] flex items-center justify-center shrink-0 transition-colors", on ? "bg-gold text-night" : "ring-1 ring-inset ring-mist")} aria-hidden>
+                    <span className={cn("w-[18px] h-[18px] rounded-[6px] flex items-center justify-center shrink-0 transition-colors", on ? "bg-gold text-on-gold" : "ring-1 ring-inset ring-mist")} aria-hidden>
                       {on && <Check size={12} strokeWidth={3} />}
                     </span>
                     {sv.label}

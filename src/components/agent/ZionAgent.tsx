@@ -159,7 +159,7 @@ export function ZionAgent() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             aria-label="Ask Zion Agent"
-            className="group fixed bottom-5 right-5 z-50 flex items-center h-12 px-[15px] rounded-full bg-sheet ring-1 ring-rule text-[0.88rem] font-medium text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)] hover:ring-mist transition-[box-shadow] cursor-pointer print:hidden"
+            className="group fixed bottom-5 right-5 z-50 flex items-center h-12 px-[15px] rounded-full bg-sheet ring-1 ring-rule text-[0.88rem] font-medium text-ink shadow-[0_8px_24px_-12px_rgba(16,24,40,0.28)] hover:ring-mist transition-[box-shadow] cursor-pointer print:hidden"
           >
             {/* Compact so it never covers prices; the label opens on hover or focus, and stays open on wide screens. */}
             <MessageCircle size={18} className="shrink-0" aria-hidden />
@@ -182,7 +182,7 @@ export function ZionAgent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed z-50 inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[400px] sm:h-[min(640px,calc(100vh-6rem))] flex flex-col bg-sheet sm:rounded-[20px] ring-1 ring-rule shadow-[0_16px_48px_-16px_rgba(0,0,0,0.85)] overflow-hidden origin-bottom-right print:hidden"
+            className="fixed z-50 inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[400px] sm:h-[min(640px,calc(100vh-6rem))] flex flex-col bg-sheet sm:rounded-[20px] ring-1 ring-rule shadow-[0_24px_64px_-24px_rgba(16,24,40,0.35)] overflow-hidden origin-bottom-right print:hidden"
           >
             <div className="flex items-center gap-3 px-5 h-16 border-b border-rule shrink-0">
               <AgentMascot mood={busy ? "thinking" : "idle"} />
@@ -199,7 +199,7 @@ export function ZionAgent() {
               <AssistantBubble text={GREETING} />
               {messages.map((m, i) =>
                 m.role === "user" ? (
-                  <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="self-end max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-md bg-gold text-night text-[0.9rem] leading-snug whitespace-pre-wrap">
+                  <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="self-end max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-md bg-gold text-on-gold text-[0.9rem] leading-snug whitespace-pre-wrap">
                     {m.content}
                   </motion.div>
                 ) : (
@@ -251,7 +251,7 @@ export function ZionAgent() {
                   placeholder="Ask about products, pricing, or support"
                   className="flex-1 min-w-0 max-h-28 py-2 bg-transparent text-[0.9rem] text-ink placeholder:text-mist resize-none outline-none focus-visible:outline-none field-sizing-content"
                 />
-                <button type="submit" disabled={!input.trim() || busy} aria-label="Send" className="w-9 h-9 shrink-0 rounded-xl bg-gold text-night flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                <button type="submit" disabled={!input.trim() || busy} aria-label="Send" className="w-9 h-9 shrink-0 rounded-xl bg-gold text-on-gold flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                   <ArrowUp size={17} strokeWidth={2.5} />
                 </button>
               </div>

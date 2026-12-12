@@ -22,10 +22,18 @@ import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
 import { SAMPLE_SCOPE } from "@/lib/assessment/sample";
 import { regionOf } from "@/lib/quotes";
-import { brandStyle } from "@/lib/brand";
 
 // The scope of work, drawn as a drafting sheet. It fills in live while the
 // visitor answers, then becomes the agent's finished proposal.
+// The sheet keeps its own light palette but uses the site's gold: brand gold
+// for the roadmap bars, deep gold for text.
+const SHEET_GOLD = {
+  "--color-gold": "#D9AE4F",
+  "--color-gold-bright": "#6E5316",
+  "--color-gold-deep": "#85651C",
+  "--color-gold-wash": "#FBF6E9",
+} as React.CSSProperties;
+
 export function ScopeSheet() {
   const { stage, website, scan, scanStatus, answers, proposal } = useAssessment();
   const { currency, convert, format, price } = useCurrency();
@@ -51,8 +59,8 @@ export function ScopeSheet() {
       id="scope-sheet"
       aria-live="polite"
       aria-busy={stage === "drafting"}
-      className="proto-light relative bg-sheet rounded-[14px] ring-1 ring-white/10 overflow-hidden"
-      style={brandStyle("#8A6A1F")}
+      className="proto-light relative bg-sheet rounded-[14px] ring-1 ring-black/[0.07] shadow-[0_1px_2px_rgba(16,24,40,0.04),0_24px_48px_-24px_rgba(16,24,40,0.16)] overflow-hidden"
+      style={SHEET_GOLD}
     >
       <header className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3 border-b border-rule">
         <span className="annot text-graphite">Scope of work</span>
@@ -279,7 +287,7 @@ function SampleBody() {
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
           {SAMPLE_SCOPE.deliverables.map((d) => (
             <li key={d} className="flex items-center gap-2 text-[0.85rem] text-ink">
-              <Check size={14} strokeWidth={2.5} className="text-gold shrink-0" />
+              <Check size={14} strokeWidth={2.5} className="text-gold-deep shrink-0" />
               {d}
             </li>
           ))}

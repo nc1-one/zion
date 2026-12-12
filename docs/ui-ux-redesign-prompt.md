@@ -41,7 +41,7 @@ The owner has asked for seven redesigns and is still not satisfied, so another r
 
 - **Pricing shows totals only:** setup, monthly, contract total and timeline. Never show the hourly rate, hours, per-item or per-module prices, discount percentages, or any math behind a price. The rate stays server-side, in `src/lib/assessment/pricing.ts`.
 - **Keep everything that works:** the assessment flow, its website scan and its API, quote attachments in the contact form, the ten live demos with their tours and full-page versions, the Zion Agent chat, and Managed IT pricing.
-- **Brand:** keep the gold logo, the wordmark, and a dark-first site. Everything else may change if you can justify it.
+- **Brand:** keep the gold logo and the wordmark. The site is white-first: white and warm light-gray surfaces, near-black text, gold for actions, and black only for the AI band and the footer. Everything else may change if you can justify it.
 - **No made-up proof:** no invented testimonials, client logos, stats, awards or team members. If a section needs real material, build it so it works without that material, and list what to ask the owner for.
 - **Public repo:** never put keys or secrets in code.
 - **No shipping without approval:** don't commit, open PRs or deploy until the owner says so.

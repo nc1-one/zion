@@ -1,35 +1,39 @@
 @import "tailwindcss";
 
 /*
-  Zion palette, dark first. Neutral graphite surfaces so the products and the
-  logo's gold carry the color. night < paper < sheet < raised are surface
-  levels; ink > ink-soft > graphite > mist are text levels (all AA on every
-  surface). Gold is for actions and Zion's own marks only.
+  Zion palette, white first. White and warm light-gray surfaces, near-black
+  text, and the logo's gold for actions and Zion's own marks. night < paper <
+  sheet < raised are surface levels; ink > ink-soft > graphite > mist are text
+  levels (all AA on every surface). Gold is a fill; gold-deep and gold-bright
+  are gold for text. on-gold is the label colour on a gold fill. .theme-dark
+  re-points the palette for the few black bands (AI section, footer).
 */
 @theme {
-  --color-night: #0A0C10;
-  --color-paper: #0E1116;
-  --color-sheet: #14181E;
-  --color-raised: #1C2129;
-  --color-ink: #F2F0EB;
-  --color-ink-soft: #CBCED4;
-  --color-graphite: #9EA5AF;
-  --color-mist: #7E8692;
-  --color-rule: #262C35;
-  --color-rule-soft: #1A1F26;
+  --color-night: #FFFFFF;
+  --color-paper: #F7F7F5;
+  --color-sheet: #FFFFFF;
+  --color-raised: #F1F1EE;
+  --color-ink: #0E1013;
+  --color-ink-soft: #2E3238;
+  --color-graphite: #4D535C;
+  --color-mist: #666C75;
+  --color-rule: #E2E2DD;
+  --color-rule-soft: #ECECE8;
 
   --color-gold: #D9AE4F;
-  --color-gold-bright: #EECB7A;
-  --color-gold-deep: #E0B95C;
-  --color-gold-wash: #211C11;
+  --color-gold-hover: #CDA040;
+  --color-on-gold: #0E1013;
+  --color-gold-bright: #6E5316;
+  --color-gold-deep: #85651C;
+  --color-gold-wash: #FBF6E9;
 
-  --color-trace: #9FB6CE;
-  --color-trace-wash: #18222E;
+  --color-trace: #2B5A8A;
+  --color-trace-wash: #EEF3F8;
 
-  --color-good: #8FD3AE;
-  --color-warn: #EECB7A;
-  --color-danger: #F0A595;
-  --color-danger-wash: #3A1D1A;
+  --color-good: #0B7445;
+  --color-warn: #8A5D00;
+  --color-danger: #B42318;
+  --color-danger-wash: #FDF1EF;
 
   --font-display: var(--font-schibsted), system-ui, sans-serif;
   --font-body: var(--font-schibsted), system-ui, sans-serif;
@@ -46,7 +50,7 @@
 /* Global styles live in layers so Tailwind utilities can override them. */
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-padding-top: calc(var(--nav-height) + 12px);
   }
 
@@ -78,8 +82,34 @@
 }
 
 @layer components {
+  /* Black bands on the white site: the AI section and the footer */
+  .theme-dark {
+    --color-night: #0A0C10;
+    --color-paper: #0E1116;
+    --color-sheet: #14181E;
+    --color-raised: #1C2129;
+    --color-ink: #F2F0EB;
+    --color-ink-soft: #CBCED4;
+    --color-graphite: #9EA5AF;
+    --color-mist: #7E8692;
+    --color-rule: #262C35;
+    --color-rule-soft: #1A1F26;
+    --color-gold: #D9AE4F;
+    --color-gold-hover: #EECB7A;
+    --color-on-gold: #0A0C10;
+    --color-gold-bright: #EECB7A;
+    --color-gold-deep: #E0B95C;
+    --color-gold-wash: #211C11;
+    --color-good: #8FD3AE;
+    --color-warn: #EECB7A;
+    --color-danger: #F0A595;
+    --color-danger-wash: #3A1D1A;
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
   /*
-    Product prototypes render as real light-mode apps inside the dark site.
+    Product prototypes render as real apps with their own light palette.
     Re-pointing the palette here restyles every utility inside the app window.
   */
   .proto-light {
@@ -96,6 +126,8 @@
     --color-gold: #1F3B5C;
     --color-gold-bright: #1F3B5C;
     --color-gold-deep: #1F3B5C;
+    --color-gold-hover: #1F3B5C;
+    --color-on-gold: #FFFFFF;
     --color-gold-wash: #EEF3F9;
     --color-trace: #175CD3;
     --color-trace-wash: #EFF8FF;

@@ -35,7 +35,7 @@ export function AIDevelopment() {
   };
 
   return (
-    <section id="ai" className="py-24 md:py-32 px-5 md:px-10 bg-gold-wash border-t border-gold/25">
+    <section id="ai" className="py-24 md:py-32 px-5 md:px-10 theme-dark bg-night">
       <div className="max-w-[1240px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-x-16 gap-y-6 items-end">
           <h2 className="heading-section text-ink max-w-[15ch]">AI is here. Use it for the Kingdom.</h2>
