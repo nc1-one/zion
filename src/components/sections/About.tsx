@@ -12,7 +12,7 @@ const FACTS = [
 
 export function About() {
   return (
-    <section id="about" className="py-24 md:py-32 px-5 md:px-10">
+    <section id="about" className="py-24 md:py-32 px-5 md:px-10 border-t border-rule">
       <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-14 lg:gap-20 items-start">
         <div>
           <SectionHeading text="A Manila studio building for the Kingdom" className="heading-section text-ink" />

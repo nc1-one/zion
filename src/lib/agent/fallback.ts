@@ -35,7 +35,7 @@ export function fallbackReply(message: string): AgentReply {
       { type: "show_section", section: "offerings" },
     ]);
   }
-  const asksAboutAI = /\b(ai|artificial intelligence|chatgpt|claude|llm|chatbot|automat\w*)\b/.test(text);
+  const asksAboutAI = /\b(ai|artificial intelligence|chatgpt|claude|llm|chatbot|agents|automat\w*)\b/.test(text);
   for (const [pattern, id, name] of PRODUCT_WORDS) {
     // "church" or "members" alone is too general to outrank a question about AI.
     if (asksAboutAI && id === "church-os") continue;
@@ -46,7 +46,7 @@ export function fallbackReply(message: string): AgentReply {
     }
   }
   if (asksAboutAI) {
-    return reply("We help teams put AI to work through our AI development pipeline, built on Claude. I've opened the AI section. To price a project, start the assessment and choose \"AI assistants and automation\".", [
+    return reply("We build AI agents for churches, ministries, and nonprofits on Claude: prayer and care, a church front desk, discipleship content, and missions reports. I've opened the AI agents section so you can try them. To price one, start the assessment and choose \"AI agents and automation\".", [
       { type: "show_section", section: "ai" },
     ], ["Start the assessment", "Talk to a person"]);
   }

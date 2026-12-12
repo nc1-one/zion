@@ -1,8 +1,8 @@
 export const NAV_LINKS = [
-  { name: "Products", href: "#products" },
-  { name: "AI", href: "#ai" },
+  { name: "AI agents", href: "#ai" },
   { name: "Services", href: "#offerings" },
   { name: "Work", href: "#work" },
+  { name: "Zion Suite", href: "#products" },
   { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];

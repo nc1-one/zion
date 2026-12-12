@@ -364,7 +364,7 @@ const BUILD_DESCRIPTIONS: Record<BuildTypeId, string> = {
   webapp: "Secure web portal with role-based access and an admin area for your team.",
   mobile: "iOS and Android app from a shared codebase, including app store submission.",
   integration: "Connections between your existing systems so data flows without re-typing.",
-  ai: "AI assistants and automation built on Claude, with guardrails on what they see and a person approving what they send.",
+  ai: "AI agents built on Claude, with guardrails on what they read and a person approving what they send.",
   itsupport: "Infrastructure review, hardening, and an ongoing support setup for your team.",
   marketing: "Search and social setup, an email newsletter, and a first campaign with tracking in place.",
 };

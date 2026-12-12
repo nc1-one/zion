@@ -67,6 +67,8 @@ export function Products() {
   const [playing, setPlaying] = useState(true);
   const [phoneOpen, setPhoneOpen] = useState(false);
   const [insideOpen, setInsideOpen] = useState(false);
+  // The demo player stays closed until someone picks an app.
+  const [open, setOpen] = useState(false);
   const [target, setTarget] = useState(() => ({ key: 1, stack: firstStack(PRODUCTS[0].id) }));
   const [path, setPath] = useState("/");
   const [cursor, setCursor] = useState({ x: 0, y: 0, shown: false, tap: 0 });
@@ -207,6 +209,7 @@ export function Products() {
   };
 
   const pickProduct = (id: Product["id"]) => {
+    setOpen(true);
     if (id === productId) return;
     runRef.current++;
     setProductId(id);
@@ -271,7 +274,7 @@ export function Products() {
       <div className="max-w-[1240px] mx-auto">
         <div className="max-w-[40rem]">
           <SectionHeading text="The Zion Suite" className="heading-section text-ink" />
-          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ten apps for churches, NGOs, and small businesses. Start with the one you need and add others later. The demos below run on sample data, so try anything.</p>
+          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ready-made apps for churches, NGOs, and small businesses. Pick one to open its demo and price it.</p>
         </div>
 
         {/* The suite at a glance: pick an app like a launcher */}
@@ -286,7 +289,7 @@ export function Products() {
                 </div>
                 <div role="presentation" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 sm:gap-1.5">
                   {apps.map((p) => {
-                    const on = p.id === productId;
+                    const on = open && p.id === productId;
                     return (
                       <button
                         key={p.id}
@@ -315,6 +318,7 @@ export function Products() {
         </div>
         <p className="mt-5 text-[0.82rem] text-mist">Every app: {EVERY_PLAN.join(" · ")}</p>
 
+        <div hidden={!open}>
         <AnimatePresence mode="wait">
           <motion.div
             key={product.id}
@@ -709,6 +713,7 @@ export function Products() {
             </div>
           </motion.div>
         </AnimatePresence>
+        </div>
       </div>
     </section>
   );

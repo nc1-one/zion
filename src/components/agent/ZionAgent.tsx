@@ -19,7 +19,7 @@ interface ChatMessage {
 const STORAGE_KEY = "zion-agent-chat";
 const GREETING = "Hi, I'm the Zion Agent. I can recommend the right product, price a plan for your time zone, or set up a call with the team. What are you working on?";
 const STARTERS = ["Which product fits our church?", "How much would a website cost?", "Do you work in my time zone?", "Talk to a person"];
-const SECTION_NAMES: Record<string, string> = { assessment: "the assessment", why: "Why Zion", products: "the Zion Suite", ai: "AI Development", offerings: "Services", work: "Selected work", about: "About", contact: "the contact form" };
+const SECTION_NAMES: Record<string, string> = { assessment: "the assessment", why: "Why Zion", products: "the Zion Suite", ai: "AI agents", offerings: "Services", work: "Selected work", about: "About", contact: "the contact form" };
 
 function load(): ChatMessage[] {
   try {

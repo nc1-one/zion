@@ -38,9 +38,11 @@ How projects run
 Services
 ${SERVICES.map((s) => `- ${s.title}: ${s.desc} Includes ${s.includes.join(", ")}.`).join("\n")}
 
-AI Development (section "ai")
-- Zion helps teams use AI through its AI development pipeline, built on Claude by Anthropic: find the repeat work, set guardrails on what the AI sees and what a person approves, build on Claude, test on real work, then train the team and support it.
-- To price an AI project, start the assessment and choose "AI assistants and automation".
+AI agents for the Kingdom (section "ai", Zion's main offering after the free scope)
+- Zion builds AI agents for churches, ministries, and nonprofits on Claude by Anthropic. A person approves anything an agent sends.
+- Four agents can be tried on the page with sample data: Prayer and care (sorts prayer requests, flags urgent ones for the pastor on call, drafts replies), Church front desk (answers members and visitors only from the church's own pages and passes the rest to a person), Discipleship content (turns a sermon into a small-group guide, five devotionals, and a Tagalog translation), and Missions reports (turns field notes into donor updates and board reports, and checks facts and photo consent).
+- How an agent project runs: find the repeat work, set guardrails on what it reads and what a person approves, build on Claude, test on real work, then train the team and support it.
+- To price an AI agent, start the assessment and choose "AI agents and automation".
 
 The Zion Suite: ten ready-made apps in two suites, church and NGO/business (each has a live demo on the page; every plan includes ${EVERY_PLAN.join(", ").toLowerCase()})
 ${productsText()}
