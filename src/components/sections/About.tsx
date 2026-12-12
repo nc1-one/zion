@@ -28,12 +28,12 @@ export function About() {
 
         <figure className="lg:pt-2">
           <blockquote className="font-display text-[clamp(1.6rem,2.8vw,2.35rem)] leading-[1.22] font-medium tracking-[-0.025em] text-ink">
-            <span className="text-gold" aria-hidden>
+            <span className="text-gold-deep" aria-hidden>
               &ldquo;
             </span>
             Our goal is to remove the technical barriers that hinder Kingdom-focused organizations from reaching their full potential. We build the frameworks
             so you can focus on the fruit.
-            <span className="text-gold" aria-hidden>
+            <span className="text-gold-deep" aria-hidden>
               &rdquo;
             </span>
           </blockquote>

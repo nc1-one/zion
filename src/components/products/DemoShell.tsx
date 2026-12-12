@@ -118,7 +118,7 @@ export function DemoShell({ product, children }: { product: Pick<Product, "id" |
                 <span
                   className={cn(
                     "mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-[0.68rem] font-mono transition-colors",
-                    done ? "bg-gold text-night" : "ring-1 ring-inset ring-rule text-mist group-hover:ring-mist",
+                    done ? "bg-gold text-on-gold" : "ring-1 ring-inset ring-rule text-mist group-hover:ring-mist",
                   )}
                   aria-hidden
                 >
@@ -160,7 +160,7 @@ export function DemoShell({ product, children }: { product: Pick<Product, "id" |
       <div className="mt-6 pt-5 border-t border-rule flex flex-col gap-2">
         <Link
           href={`/?product=${product.id}#products`}
-          className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-gold text-night text-[0.85rem] font-semibold hover:bg-gold-bright transition-colors"
+          className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-gold text-on-gold text-[0.85rem] font-semibold hover:bg-gold-hover transition-colors"
         >
           Price this app <ArrowRight size={15} />
         </Link>
@@ -194,7 +194,7 @@ export function DemoShell({ product, children }: { product: Pick<Product, "id" |
           <BarButton label="Guide" pressed={sheet} onClick={() => setSheet((s) => !s)} icon={<ListChecks size={15} />} className="xl:hidden" />
           <Link
             href={`/?product=${product.id}#products`}
-            className="hidden sm:inline-flex items-center gap-1.5 h-8 ml-1.5 px-3 rounded-lg bg-gold text-night text-[0.8rem] font-semibold hover:bg-gold-bright transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 h-8 ml-1.5 px-3 rounded-lg bg-gold text-on-gold text-[0.8rem] font-semibold hover:bg-gold-hover transition-colors"
           >
             Price this app
           </Link>

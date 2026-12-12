@@ -369,11 +369,11 @@ export function Products() {
 
             {/* The player: live demo in a browser, a cursor that walks the tour, chapters below */}
             {phoneFirst ? (
-              <div className="rounded-[20px] bg-[#E9ECF1] ring-1 ring-white/10 py-8 flex justify-center">
+              <div className="rounded-[20px] bg-[#E9ECF1] ring-1 ring-rule py-8 flex justify-center">
                 <ProductPhone id={product.id} accent={show.accent} />
               </div>
             ) : (
-              <div ref={playerRef} className="rounded-[20px] bg-[#05070A] ring-1 ring-white/10 p-1.5">
+              <div ref={playerRef} className="rounded-[20px] bg-raised ring-1 ring-rule p-1.5">
                 <div
                   ref={frameRef}
                   className="relative rounded-[15px] overflow-hidden bg-[#E9ECF1]"
@@ -501,7 +501,7 @@ export function Products() {
                         goTo(step, true);
                       }}
                       aria-label={running ? "Pause tour" : "Play tour"}
-                      className="w-9 h-9 shrink-0 rounded-full bg-ink text-night flex items-center justify-center cursor-pointer hover:bg-white transition-colors"
+                      className="w-9 h-9 shrink-0 rounded-full bg-ink text-night flex items-center justify-center cursor-pointer hover:bg-ink-soft transition-colors"
                     >
                       {running ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="ml-0.5" />}
                     </button>
@@ -517,10 +517,10 @@ export function Products() {
                       <span className="text-[0.75rem] tabular-nums text-mist mr-2">
                         {step + 1} / {show.tour.length}
                       </span>
-                      <button type="button" aria-label="Previous step" onClick={() => goTo((step - 1 + show.tour.length) % show.tour.length)} className="w-8 h-8 rounded-lg text-graphite hover:text-ink hover:bg-white/5 flex items-center justify-center cursor-pointer">
+                      <button type="button" aria-label="Previous step" onClick={() => goTo((step - 1 + show.tour.length) % show.tour.length)} className="w-8 h-8 rounded-lg text-graphite hover:text-ink hover:bg-raised flex items-center justify-center cursor-pointer">
                         <ChevronLeft size={16} />
                       </button>
-                      <button type="button" aria-label="Next step" onClick={() => goTo((step + 1) % show.tour.length)} className="w-8 h-8 rounded-lg text-graphite hover:text-ink hover:bg-white/5 flex items-center justify-center cursor-pointer">
+                      <button type="button" aria-label="Next step" onClick={() => goTo((step + 1) % show.tour.length)} className="w-8 h-8 rounded-lg text-graphite hover:text-ink hover:bg-raised flex items-center justify-center cursor-pointer">
                         <ChevronRight size={16} />
                       </button>
                     </div>
@@ -529,7 +529,7 @@ export function Products() {
                     {show.tour.map((t, i) => (
                       <li key={t.title}>
                         <button type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined} aria-label={t.title} className="group w-full text-left cursor-pointer pt-1.5 pb-1">
-                          <span className="block h-[3px] rounded-full bg-white/10 overflow-hidden">
+                          <span className="block h-[3px] rounded-full bg-rule overflow-hidden">
                             {i < step && <span className="block h-full bg-ink/60" />}
                             {i === step &&
                               (running ? (
@@ -647,7 +647,7 @@ export function Products() {
                         <span
                           className={cn(
                             "w-[18px] h-[18px] rounded-[6px] flex items-center justify-center shrink-0 transition-colors",
-                            m.included ? "bg-raised text-mist" : on ? "bg-gold text-night" : "ring-1 ring-inset ring-mist",
+                            m.included ? "bg-raised text-mist" : on ? "bg-gold text-on-gold" : "ring-1 ring-inset ring-mist",
                           )}
                           aria-hidden
                         >

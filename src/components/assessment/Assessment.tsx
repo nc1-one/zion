@@ -258,7 +258,7 @@ function QuestionPanel() {
             onClick={() => i < step && goToStep(i)}
             className={cn(
               "h-1 flex-1 rounded-full transition-colors",
-              i < step ? "bg-gold cursor-pointer hover:bg-gold-deep" : i === step ? "bg-ink" : "bg-rule",
+              i < step ? "bg-gold cursor-pointer hover:bg-gold-hover" : i === step ? "bg-ink" : "bg-rule",
             )}
           />
         ))}
@@ -317,7 +317,7 @@ function QuestionPanel() {
                         className={cn(
                           "w-[18px] h-[18px] shrink-0 flex items-center justify-center border-[1.5px] transition-colors",
                           current.kind === "multi" ? "rounded-[5px]" : "rounded-full",
-                          selected ? "bg-gold border-gold text-paper" : "border-mist bg-sheet",
+                          selected ? "bg-gold border-gold text-on-gold" : "border-mist bg-sheet",
                         )}
                         aria-hidden
                       >

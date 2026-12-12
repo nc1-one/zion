@@ -98,7 +98,7 @@ export function Navbar() {
           <a
             href="#assessment"
             onClick={focusAssessment}
-            className="ml-4 px-4 py-2 text-[0.88rem] font-semibold text-night bg-gold rounded-lg hover:bg-gold-bright transition-colors no-underline"
+            className="ml-4 px-4 py-2 text-[0.88rem] font-semibold text-on-gold bg-gold rounded-lg hover:bg-gold-hover transition-colors no-underline"
           >
             Get a free scope
           </a>
@@ -140,7 +140,7 @@ export function Navbar() {
             setIsMenuOpen(false);
             focusAssessment(e);
           }}
-          className="mt-6 text-center py-3.5 bg-gold text-night font-semibold rounded-lg no-underline"
+          className="mt-6 text-center py-3.5 bg-gold text-on-gold font-semibold rounded-lg no-underline"
         >
           Get a free scope
         </a>
