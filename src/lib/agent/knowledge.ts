@@ -39,9 +39,9 @@ Services
 ${SERVICES.map((s) => `- ${s.title}: ${s.desc} Includes ${s.includes.join(", ")}.`).join("\n")}
 
 AI agents for the Kingdom (section "ai", Zion's main offering after the free scope)
-- Zion builds AI agents for churches, ministries, and nonprofits on Claude by Anthropic. Agents work together: a coordinator routes each item to the right agent, agents hand off to each other, and anything sensitive goes to a person. The section shows this as a live "agent office".
+- Zion builds AI agents for churches, ministries, and nonprofits on Claude by Anthropic. Agents work together: a coordinator routes each item to the right agent, agents hand off to each other, and anything sensitive goes to a person. The section shows this as a live 3D "agent office" branded Zion Systems & Build: the agents walk work over to each other and to the church's team, and visitors can tap an agent to try it or drag one to move it.
 - The full page is zionsystems.dev/ai (Agentic AI for the Kingdom): how agents work, where they help (churches, missions, schools, nonprofits, businesses), guardrails, how we build one, and FAQs.
-- Four agents can be tried on the page with sample data: Prayer and care (sorts prayer requests, flags urgent ones for the pastor on call, drafts replies), Church front desk (answers members and visitors only from the church's own pages and passes the rest to a person), Discipleship content (turns a sermon into a small-group guide, five devotionals, and a Tagalog translation), and Missions reports (turns field notes into donor updates and board reports, and checks facts and photo consent).
+- Four agents can be tried on the page with sample data: Prayer and care (sorts prayer requests, flags urgent ones for the pastor on call, drafts replies), Front desk (answers members and visitors only from the church's own pages and passes the rest to a person), Discipleship (turns a sermon into a small-group guide, five devotionals, and a Tagalog translation), and Missions reports (turns field notes into donor updates and board reports, and checks facts and photo consent).
 - How an agent project runs: find the repeat work, set guardrails on what it reads and what a person approves, build on Claude, test on real work, then train the team and support it.
 - To price an AI agent, start the assessment and choose "AI agents and automation".
 

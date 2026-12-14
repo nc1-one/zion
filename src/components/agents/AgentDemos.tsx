@@ -1,27 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { ArrowUp } from "lucide-react";
 import { PrayerAgent } from "./PrayerAgent";
 import { FrontDeskAgent } from "./FrontDeskAgent";
 import { DiscipleshipAgent } from "./DiscipleshipAgent";
 import { MissionsAgent } from "./MissionsAgent";
 import { cn } from "@/lib/utils";
+import { SPOT_OF, focusAgent, pickDemo, scrollToPart, useAgentPick } from "./office/selection";
 
 export const AGENTS = [
   { id: "prayer", name: "Prayer and care", job: "Sorts requests, flags urgent ones, drafts replies.", Demo: PrayerAgent },
-  { id: "desk", name: "Church front desk", job: "Answers questions from your church's pages.", Demo: FrontDeskAgent },
-  { id: "discipleship", name: "Discipleship content", job: "Turns sermons into guides and devotionals.", Demo: DiscipleshipAgent },
+  { id: "desk", name: "Front desk", job: "Answers questions from your church's pages.", Demo: FrontDeskAgent },
+  { id: "discipleship", name: "Discipleship", job: "Turns sermons into guides and devotionals.", Demo: DiscipleshipAgent },
   { id: "missions", name: "Missions reports", job: "Turns field notes into donor updates.", Demo: MissionsAgent },
 ] as const;
 
-// The four agents, one at a time, each runnable on sample data.
+// The four agents, one at a time, each runnable on sample data. The agent
+// shown is shared with the office above, so tapping an agent there opens it here.
 export function AgentDemos() {
-  const [activeId, setActiveId] = useState<(typeof AGENTS)[number]["id"]>(AGENTS[0].id);
-  const active = AGENTS.find((a) => a.id === activeId)!;
+  const activeId = useAgentPick().demo;
+  const active = AGENTS.find((a) => a.id === activeId) ?? AGENTS[0];
   const Demo = active.Demo;
+  const seeInOffice = () => {
+    focusAgent(SPOT_OF[active.id]);
+    scrollToPart("agent-office");
+  };
 
   return (
-    <div>
+    <div id="agent-demos">
       <div className="grid grid-cols-1 lg:grid-cols-[15.5rem_minmax(0,1fr)] gap-5 lg:gap-8">
         <div role="tablist" aria-label="AI agents" className="flex lg:flex-col gap-1.5 overflow-x-auto -mx-5 px-5 lg:mx-0 lg:px-0 pb-1 lg:pb-0">
           {AGENTS.map((a) => {
@@ -34,7 +41,7 @@ export function AgentDemos() {
                 role="tab"
                 aria-selected={on}
                 aria-controls="agent-panel"
-                onClick={() => setActiveId(a.id)}
+                onClick={() => pickDemo(a.id)}
                 className={cn(
                   "shrink-0 text-left rounded-xl px-3.5 py-2.5 lg:py-3 ring-1 cursor-pointer transition-[background-color,box-shadow]",
                   on ? "bg-sheet ring-gold/60" : "ring-rule lg:ring-transparent hover:bg-sheet/60",
@@ -53,9 +60,12 @@ export function AgentDemos() {
         </div>
       </div>
 
-      <p className="mt-5 lg:pl-[17.5rem] text-[0.82rem] text-graphite">
-        You choose what it reads · Anything sensitive goes to a person · Every step is logged
-      </p>
+      <div className="mt-5 lg:pl-[17.5rem] flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p className="text-[0.82rem] text-graphite">You choose what it reads · Anything sensitive goes to a person · Every step is logged</p>
+        <button type="button" onClick={seeInOffice} className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-gold-bright hover:text-ink cursor-pointer">
+          See {active.name} in the office <ArrowUp size={14} />
+        </button>
+      </div>
     </div>
   );
 }

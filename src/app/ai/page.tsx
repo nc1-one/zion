@@ -5,6 +5,7 @@ import { Navbar } from "@/components/shared/Navbar";
 import { Footer } from "@/components/shared/Footer";
 import { AgentOffice } from "@/components/agents/AgentOffice";
 import { AgentDemos } from "@/components/agents/AgentDemos";
+import { HowItWorks } from "@/components/agents/HowItWorks";
 import { buttonClass } from "@/components/ui/Button";
 import { BRANDS } from "@/components/products/brands";
 import { demoPath } from "@/components/products/showcase";
@@ -91,8 +92,10 @@ export default function AIPage() {
 
         <section className="py-20 md:py-28 px-5 md:px-10 theme-dark bg-night">
           <div className="max-w-[1240px] mx-auto">
-            <h2 className="text-[1.6rem] md:text-[2rem] font-semibold tracking-[-0.025em] text-ink">Watch them work together</h2>
-            <p className="mt-2 text-[1rem] text-graphite">A coordinator routes each item. Agents do the work. Your team approves what goes out.</p>
+            <HowItWorks as="h2" />
+
+            <h2 className="mt-20 md:mt-24 text-[1.6rem] md:text-[2rem] font-semibold tracking-[-0.025em] text-ink">Watch them work together</h2>
+            <p className="mt-2 text-[1rem] text-graphite">Tap an agent to try it.</p>
             <AgentOffice className="mt-8" />
 
             <h2 className="mt-20 md:mt-24 text-[1.6rem] md:text-[2rem] font-semibold tracking-[-0.025em] text-ink">Try one</h2>

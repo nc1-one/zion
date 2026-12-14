@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useAssessment } from "@/components/assessment/AssessmentProvider";
 import { AgentOffice } from "@/components/agents/AgentOffice";
 import { AgentDemos } from "@/components/agents/AgentDemos";
+import { HowItWorks } from "@/components/agents/HowItWorks";
 import { Button, buttonClass } from "@/components/ui/Button";
 
 export function KingdomAgents() {
@@ -41,7 +42,10 @@ export function KingdomAgents() {
           </div>
         </div>
 
-        <h3 className="mt-16 md:mt-20 text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">Watch them work together</h3>
+        <HowItWorks className="mt-16 md:mt-20" />
+
+        <h3 className="mt-14 md:mt-16 text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">Watch them work together</h3>
+        <p className="mt-1 text-[0.95rem] text-graphite">Tap an agent to try it.</p>
         <AgentOffice className="mt-4" />
 
         <h3 className="mt-16 md:mt-20 mb-4 text-[1.15rem] font-semibold tracking-[-0.01em] text-ink">Try one</h3>
