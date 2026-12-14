@@ -116,16 +116,16 @@ function IntroPanel() {
   return (
     <div>
       <h1 className="heading-hero text-ink">Know what to build before you build it.</h1>
-      <p className="mt-7 text-[1.15rem] leading-[1.6] text-ink-soft max-w-[32rem]">
-        Software, AI, IT, and marketing for churches, ministries, and nonprofits.
+      <p className="mt-7 text-[1.4rem] leading-[1.35] font-medium tracking-[-0.015em] text-ink max-w-[32rem]">
+        AI and technology for the Kingdom.
       </p>
       <p className="mt-2 text-[1.02rem] leading-[1.6] text-graphite max-w-[32rem]">
-        Enter your website and answer eight questions. You&rsquo;ll get a free roadmap, timeline, and price for your project.
+        Eight questions. A free roadmap, timeline, and price.
       </p>
 
       <form onSubmit={submit} className="mt-8 max-w-[34rem]" noValidate>
         <label htmlFor="site-url" className="annot text-graphite">
-          Your current website
+          Your website
         </label>
         <div
           className={cn(
@@ -166,7 +166,7 @@ function IntroPanel() {
             onClick={() => start(null)}
             className="text-[0.88rem] font-medium text-ink underline decoration-rule underline-offset-4 hover:decoration-ink transition-colors cursor-pointer"
           >
-            We don&apos;t have a website yet
+            No website yet
           </button>
           {presetCount > 0 && (
             <span className="inline-flex items-center gap-1.5 text-[0.82rem] text-gold-deep">

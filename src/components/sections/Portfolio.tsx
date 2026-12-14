@@ -71,7 +71,7 @@ export function Portfolio() {
       <div className="max-w-[1240px] mx-auto">
         <div className="max-w-[40rem]">
           <SectionHeading text="Selected work" className="heading-section text-ink" />
-          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Sites and apps we&rsquo;ve built that are live today.</p>
+          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Live sites and apps we built.</p>
         </div>
         <ul className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
           {PROJECTS.map((project) => (

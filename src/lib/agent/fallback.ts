@@ -46,7 +46,7 @@ export function fallbackReply(message: string): AgentReply {
     }
   }
   if (asksAboutAI) {
-    return reply("We build AI agents for churches, ministries, and nonprofits on Claude: prayer and care, a church front desk, discipleship content, and missions reports. I've opened the AI agents section so you can try them. To price one, start the assessment and choose \"AI agents and automation\".", [
+    return reply("We build AI agents on Claude for churches, ministries, and nonprofits: prayer and care, front desk, discipleship content, and missions reports. I've opened the AI agents section. More at zionsystems.dev/ai. To price one, start the assessment and pick \"AI agents and automation\".", [
       { type: "show_section", section: "ai" },
     ], ["Start the assessment", "Talk to a person"]);
   }

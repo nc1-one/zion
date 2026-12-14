@@ -18,7 +18,7 @@ export function Value() {
         <div>
           <SectionHeading text="Agency-quality work for about 45% less" className="heading-section text-ink" />
           <p className="mt-6 text-[1.1rem] leading-[1.6] text-graphite max-w-[30rem]">
-            We&rsquo;re based in Manila, so our costs are lower, and we work your hours in Asia, Australia, the US, or the UK. Every release is tested for accessibility and speed before it goes live.
+            Our team is in Manila, so it costs less.
           </p>
         </div>
 

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { NAV_LINKS } from "./nav-links";
+import { NAV_LINKS, navLinks } from "./nav-links";
 
 // Jump to the assessment and put the cursor in the website field.
 function focusAssessment(e: React.MouseEvent) {
@@ -16,13 +16,16 @@ function focusAssessment(e: React.MouseEvent) {
   window.setTimeout(() => input.focus({ preventScroll: true }), 500);
 }
 
-export function Navbar() {
+// On other pages (home = false) the links lead back to the home page's sections.
+export function Navbar({ home = true }: { home?: boolean }) {
+  const links = navLinks(home);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 
   // Track which section is on screen so the underline can follow it.
   useEffect(() => {
+    if (!home) return;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) if (entry.isIntersecting) setActive(`#${entry.target.id}`);
@@ -35,7 +38,8 @@ export function Navbar() {
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [home]);
+  const current = home ? active : "/ai";
 
   const [hidden, setHidden] = useState(false);
 
@@ -71,7 +75,7 @@ export function Navbar() {
           hidden && !isMenuOpen && "-translate-y-full",
         )}
       >
-                <a href="#assessment" className="flex items-center gap-3 no-underline" onClick={() => setIsMenuOpen(false)}>
+        <a href={home ? "#assessment" : "/"} className="flex items-center gap-3 no-underline" onClick={() => setIsMenuOpen(false)}>
           <Image src="/logo.png" alt="" width={32} height={32} priority className="w-8 h-8 object-contain" />
           <span className="font-brand text-[1.3rem] font-bold leading-none text-ink">
             Zion <span className="text-gold-deep">Systems &amp; Build</span>
@@ -79,24 +83,24 @@ export function Navbar() {
         </a>
 
         <div className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              aria-current={active === link.href ? "location" : undefined}
+              aria-current={current === link.href ? (home ? "location" : "page") : undefined}
               className={cn(
                 "relative px-3 py-2 text-[0.88rem] font-medium transition-colors no-underline",
-                active === link.href ? "text-ink" : "text-graphite hover:text-ink",
+                current === link.href ? "text-ink" : "text-graphite hover:text-ink",
               )}
             >
               {link.name}
-              {active === link.href && (
+              {current === link.href && (
                 <motion.span layoutId="nav-underline" className="absolute left-3 right-3 -bottom-0.5 h-px bg-ink" transition={{ type: "spring", stiffness: 420, damping: 36 }} />
               )}
             </a>
           ))}
           <a
-            href="#assessment"
+            href={home ? "#assessment" : "/#assessment"}
             onClick={focusAssessment}
             className="ml-4 px-4 py-2 text-[0.88rem] font-semibold text-on-gold bg-gold rounded-lg hover:bg-gold-hover transition-colors no-underline"
           >
@@ -124,7 +128,7 @@ export function Navbar() {
         )}
         inert={!isMenuOpen}
       >
-        {NAV_LINKS.map((link) => (
+        {links.map((link) => (
           <a
             key={link.name}
             href={link.href}
@@ -135,7 +139,7 @@ export function Navbar() {
           </a>
         ))}
         <a
-          href="#assessment"
+          href={home ? "#assessment" : "/#assessment"}
           onClick={(e) => {
             setIsMenuOpen(false);
             focusAssessment(e);

@@ -5,7 +5,7 @@ import type { Product } from "./quotes";
 export const SITE_URL = "https://zionsystems.dev";
 export const SITE_NAME = "Zion Systems & Build";
 export const SITE_DESCRIPTION =
-  "Software, AI, IT, and marketing for churches, ministries, nonprofits, and faith-driven businesses. Built in Manila, about 45% less than a typical agency.";
+  "AI and technology for the Kingdom: AI agents, software, IT, and marketing for churches, ministries, and nonprofits. About 45% less than a typical agency.";
 
 // What each demo is, in the words people search with. `category` goes in the
 // page title; `summary` opens the meta description.
@@ -68,9 +68,9 @@ export const HOME_JSON_LD = {
       email: "support@zionsystems.dev",
       telephone: "+63 908 890 1896",
       slogan: "Frameworks for a higher purpose",
-      description: "Software, AI, IT, and marketing for churches, ministries, nonprofits, schools, and faith-driven businesses.",
+      description: "AI and technology for the Kingdom: AI agents, software, IT, and marketing for churches, ministries, nonprofits, and faith-driven businesses.",
       address: { "@type": "PostalAddress", addressLocality: "Manila", addressCountry: "PH" },
-      knowsAbout: ["Custom software", "Church management software", "Managed IT services", "Cybersecurity", "Digital marketing", "UI/UX design"],
+      knowsAbout: ["AI agents", "Custom software", "Church management software", "Managed IT services", "Cybersecurity", "Digital marketing", "UI/UX design"],
     },
     {
       "@type": "WebSite",

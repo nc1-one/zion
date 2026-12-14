@@ -5,9 +5,9 @@ import { SectionHeading } from "@/components/ui/motion";
 
 const FACTS = [
   { label: "Based in", value: "Manila, Philippines" },
-  { label: "One team", value: "Software, AI, IT, and marketing" },
+  { label: "One team", value: "AI, software, IT, marketing" },
   { label: "After launch", value: "We stay and support it" },
-  { label: "We serve", value: "Churches, ministries, nonprofits, schools, faith-driven businesses" },
+  { label: "We serve", value: "Churches, ministries, nonprofits, faith-driven businesses" },
 ];
 
 export function About() {
@@ -31,8 +31,7 @@ export function About() {
             <span className="text-gold-deep" aria-hidden>
               &ldquo;
             </span>
-            Our goal is to remove the technical barriers that hinder Kingdom-focused organizations from reaching their full potential. We build the frameworks
-            so you can focus on the fruit.
+            We build the frameworks so you can focus on the fruit.
             <span className="text-gold-deep" aria-hidden>
               &rdquo;
             </span>
