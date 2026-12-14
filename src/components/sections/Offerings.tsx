@@ -23,7 +23,7 @@ export function Offerings() {
           <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">
             {proposal
               ? `Your scope uses ${inScope.size} of these.`
-              : "The same team builds your software, runs your IT, and handles your marketing."}
+              : "AI, software, IT, and marketing from one team."}
           </p>
         </div>
 

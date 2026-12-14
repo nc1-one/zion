@@ -44,7 +44,7 @@ export function ManagedIT() {
       <div className="max-w-[40rem] mb-8">
         <h3 className="font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">Managed IT</h3>
         <p className="mt-3 text-[1.05rem] leading-relaxed text-graphite">
-          No IT person on staff? For a monthly fee we act as your IT team, and we can add developers when you need them.
+          Your IT team for a monthly fee. Add developers when you need them.
         </p>
       </div>
 

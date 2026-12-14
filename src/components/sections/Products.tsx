@@ -274,7 +274,7 @@ export function Products() {
       <div className="max-w-[1240px] mx-auto">
         <div className="max-w-[40rem]">
           <SectionHeading text="The Zion Suite" className="heading-section text-ink" />
-          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ready-made apps for churches, NGOs, and small businesses. Pick one to open its demo and price it.</p>
+          <p className="mt-5 text-[1.1rem] leading-relaxed text-graphite">Ready-made apps. Pick one to try it.</p>
         </div>
 
         {/* The suite at a glance: pick an app like a launcher */}

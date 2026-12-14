@@ -35,7 +35,7 @@ const cormorant = Cormorant_Garamond({
 // The canonical URL is set per page: one set here would point every page at the home page.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `Church software, IT and marketing · ${SITE_NAME}`, template: `%s · ${SITE_NAME}` },
+  title: { default: `AI and technology for churches and ministries · ${SITE_NAME}`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

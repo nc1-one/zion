@@ -23,7 +23,7 @@ function productsText() {
 export function knowledge() {
   return `About Zion
 - Zion Systems & Build is a software studio in Manila, Philippines. Tagline: "Software built with excellence, priced for the mission."
-- It builds software and AI tools, runs IT, and does marketing for churches, ministries, nonprofits, schools, and faith-driven businesses. One team builds it and supports it after launch.
+- Positioning: AI and technology for the Kingdom. AI agents come first; it also builds software, runs IT, and does marketing for churches, ministries, nonprofits, schools, and faith-driven businesses. One team builds it and supports it after launch.
 - Zion serves clients worldwide: it works Manila hours and also covers Australian, American, and UK/European business hours.
 - The value: better software for less. Zion costs about 45% less than a typical agency or commercial product, and every release is tested, accessible, and fast before launch. One clear total instead of hourly rates and add-ons; after launch, support comes from the team that built it.
 - Trusted by Jesus.Net Philippines, Turn Vertical, HopeBegins, eSTAR Foundation, and Glassbox PH.
@@ -39,7 +39,8 @@ Services
 ${SERVICES.map((s) => `- ${s.title}: ${s.desc} Includes ${s.includes.join(", ")}.`).join("\n")}
 
 AI agents for the Kingdom (section "ai", Zion's main offering after the free scope)
-- Zion builds AI agents for churches, ministries, and nonprofits on Claude by Anthropic. A person approves anything an agent sends.
+- Zion builds AI agents for churches, ministries, and nonprofits on Claude by Anthropic. Agents work together: a coordinator routes each item to the right agent, agents hand off to each other, and anything sensitive goes to a person. The section shows this as a live "agent office".
+- The full page is zionsystems.dev/ai (Agentic AI for the Kingdom): how agents work, where they help (churches, missions, schools, nonprofits, businesses), guardrails, how we build one, and FAQs.
 - Four agents can be tried on the page with sample data: Prayer and care (sorts prayer requests, flags urgent ones for the pastor on call, drafts replies), Church front desk (answers members and visitors only from the church's own pages and passes the rest to a person), Discipleship content (turns a sermon into a small-group guide, five devotionals, and a Tagalog translation), and Missions reports (turns field notes into donor updates and board reports, and checks facts and photo consent).
 - How an agent project runs: find the repeat work, set guardrails on what it reads and what a person approves, build on Claude, test on real work, then train the team and support it.
 - To price an AI agent, start the assessment and choose "AI agents and automation".
